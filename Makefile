@@ -72,7 +72,7 @@ dist:
 	python3 packaging/mkdist.py
 
 srcinfo:
-	cd packaging/arch && makepkg --printsrcinfo > .SRCINFO
+	cd packaging/arch && { makepkg --printsrcinfo > .SRCINFO.tmp && mv .SRCINFO.tmp .SRCINFO; } || { rm -f .SRCINFO.tmp; exit 1; }
 
 # The release build. The tarball holds no PKGBUILD, so pinning its checksum
 # there does not change the tarball.

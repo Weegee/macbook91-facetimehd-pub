@@ -46,4 +46,4 @@ EOF
 	esac
 done
 
-exec make -C "$ROOT" --no-print-directory arch-pkg-dev "MAKEPKG_FLAGS=$*"
+make -C "$ROOT" --no-print-directory arch-pkg-dev "MAKEPKG_FLAGS=$*" || exit 1

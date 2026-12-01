@@ -164,7 +164,7 @@ release_gate() {
 		cd "$ROOT"
 		git ls-files -z --cached --others --exclude-standard --deduplicate -- . "${specs[@]}" \
 			| while IFS= read -r -d '' f; do
-				{ [ -e "$f" ] || [ -L "$f" ]; } && printf '%s\0' "$f"
+				if [ -e "$f" ] || [ -L "$f" ]; then printf '%s\0' "$f"; fi
 			done \
 			| tar --null --no-recursion -T - -cf - | tar -C "$STAGE" -xf -
 	) || { err "gate: could not stage the files" "Check the free space in ${TMPDIR:-/tmp}; TMPDIR chooses another directory."; rm -rf "$STAGE"; STAGE=''; return 1; }
@@ -203,7 +203,8 @@ if [ -e "$DEST" ]; then
 fi
 
 # 2. .SRCINFO must actually match the PKGBUILD being promoted.
-GENERATED_SRCINFO="$(cd "$ARCH" && makepkg --printsrcinfo)"
+GENERATED_SRCINFO="$(cd "$ARCH" && makepkg --printsrcinfo)" ||
+	{ err "makepkg --printsrcinfo failed in $ARCH" "makepkg comes with pacman; check packaging/arch/PKGBUILD and run it again."; exit 1; }
 if ! diff -q <(printf '%s\n' "$GENERATED_SRCINFO") "$ARCH/.SRCINFO" >/dev/null 2>&1; then
 	err "$ARCH/.SRCINFO does not match makepkg --printsrcinfo" "Regenerate it: make srcinfo"
 	exit 1

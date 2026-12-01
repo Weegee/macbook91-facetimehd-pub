@@ -479,6 +479,16 @@ check "tracked files hold no MAC addresses and no Apple firmware" privacy_ok
 if [ -d build/upstream/.git ] || git ls-remote -q "$(awk '$1 == "driver.repo" {print $2}' packaging/upstream.lock)" HEAD >/dev/null 2>&1; then
 	check "fetch-upstream.sh assembles the tree from lockfile and patches" packaging/fetch-upstream.sh
 	check "assembled tree matches its SOURCES.sha256" bash -c "cd $MOD_DIR && sha256sum --quiet -c SOURCES.sha256"
+	fu_keep_ok() {
+		# A patch the lockfile refuses leaves the previously assembled tree in place.
+		local r=$T/fukeep
+		rm -rf "$r"; mkdir -p "$r"; cp -a packaging patches VERSION "$r/"
+		"$r/packaging/fetch-upstream.sh" "$PWD/build/upstream" 2>/dev/null || return 1
+		cp patches/0001-*.patch "$r/patches/0099-extra.patch"
+		! "$r/packaging/fetch-upstream.sh" "$PWD/build/upstream" 2>/dev/null &&
+		[ -r "$r/src/macbook91-facetimehd/SOURCES.sha256" ] || { echo "the refused patch removed the tree"; return 1; }
+	}
+	check "fetch-upstream.sh keeps the assembled tree when it refuses a patch" fu_keep_ok
 	wq_src_ok() {
 		# 7.2 deprecates system_wq and system_unbound_wq; the driver uses
 		# system_dfl_wq. Only irq_work stays on schedule_work (per-CPU).

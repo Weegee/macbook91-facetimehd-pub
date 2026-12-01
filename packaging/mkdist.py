@@ -195,7 +195,10 @@ def main(argv: list[str]) -> int:
     listed = {}
     with open(sums, encoding="utf-8") as fh:
         for line in fh:
-            digest, rel = line.rstrip("\n").split("  ", 1)
+            try:
+                digest, rel = line.rstrip("\n").split("  ", 1)
+            except ValueError:
+                raise Fail(f"{MODULE}/SOURCES.sha256 has a malformed line: {line.rstrip()!r}", assemble) from None
             listed[rel] = digest
     for rel, digest in sorted(listed.items()):
         path = os.path.join(mod, rel)

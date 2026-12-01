@@ -106,6 +106,15 @@ fi
 	die "the tree of $commit does not match driver.tree in packaging/upstream.lock" \
 		"The clone in $CLONE holds different content than the lockfile pins. Nothing was assembled."
 
+# Check every patch against the lockfile before the old tree is removed.
+for p in "$ROOT"/patches/[0-9][0-9][0-9][0-9]-*.patch; do
+	[ -e "$p" ] || continue
+	n=$(basename "$p" | cut -c1-4)
+	want=$(lock "patch.$n.sha256")
+	[ -n "$want" ] || die "patch $n is not listed in packaging/upstream.lock" "Add its sha256 as patch.$n.sha256, or remove the patch."
+	[ "$(sha256sum "$p" | cut -d' ' -f1)" = "$want" ] || die "patch $n does not match its hash in packaging/upstream.lock" "Patches are not edited after they are locked; add a new numbered patch instead."
+done
+
 rm -rf "$OUT"
 mkdir -p "$OUT"
 git -C "$CLONE" archive "$commit" | tar -x -C "$OUT"
@@ -116,9 +125,6 @@ rm -rf "$OUT/firmware"
 for p in "$ROOT"/patches/[0-9][0-9][0-9][0-9]-*.patch; do
 	[ -e "$p" ] || continue
 	n=$(basename "$p" | cut -c1-4)
-	want=$(lock "patch.$n.sha256")
-	[ -n "$want" ] || die "patch $n is not listed in packaging/upstream.lock" "Add its sha256 as patch.$n.sha256, or remove the patch."
-	[ "$(sha256sum "$p" | cut -d' ' -f1)" = "$want" ] || die "patch $n does not match its hash in packaging/upstream.lock" "Patches are not edited after they are locked; add a new numbered patch instead."
 	git -C "$ROOT" apply -p1 --whitespace=nowarn --directory=src/macbook91-facetimehd "$p" || die "patch $n does not apply to the upstream tree" "src/macbook91-facetimehd is only partly assembled. Fix the patch and run the command again."
 done
 
