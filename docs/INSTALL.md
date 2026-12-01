@@ -5,6 +5,10 @@ and, for kernels built with clang (some CachyOS kernels), `clang`, `lld` and `ll
 build refuses to run if the toolchain family does not match the kernel's or if its sources do not
 match `SOURCES.sha256`.
 
+In short: download and check the release files, `makepkg -si`, then
+`sudo macbook91-facetimehd-fetch-firmware`, `sudo modprobe macbook91-facetimehd` and
+`macbook91-facetimehd-verify`. The sections below explain each step.
+
 ## Install the driver package
 
 1. Download `PKGBUILD`, `macbook91-facetimehd-dkms.install`, `macbook91-facetimehd-VERSION.tar`

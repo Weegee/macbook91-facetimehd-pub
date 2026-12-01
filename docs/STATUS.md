@@ -19,7 +19,8 @@ Unless a line names another kernel, the default kernel of the record is 7.2.9-2-
   `macbook91-facetimehd-verify` passed with 0 warnings (60 frames in 3008 ms, power-off after 5000 ms
   idle).
 - Kernel 7.3: booted on 2026-10-24 with 20261021.01; module and firmware loaded, no driver errors
-  in the kernel log.
+  in the kernel log. On 2026-11-09 (7.3.3) `macbook91-facetimehd-verify --no-capture` passed with
+  0 warnings; capture, idle power-off and suspend were not run.
 - 20261014.01 booted: module loads, streams, powers off when idle, no deprecated-workqueue warning.
 
 ## Not run
@@ -31,4 +32,6 @@ Unless a line names another kernel, the default kernel of the record is 7.2.9-2-
 - Battery effect of the idle power-off (only CPU package power on mains was measured),
   hibernation, DMABUF streaming, a real (not injected) firmware hang.
 
-Releases 20261013.02, 20261014.01 and 20261015.01 were released without the hardware gate.
+Every release since 20261013.02 was released without the hardware gate, including the current
+20261124.01, which has not run on hardware; the driver evidence above carries over because the module
+source is unchanged since 20261021.01 (source ID 949038441c655353 up to 20261124.01).

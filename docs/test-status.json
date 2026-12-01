@@ -2,7 +2,7 @@
   "schema": 1,
   "updated": "2026-12-02",
   "kernel": "7.2.9-2-cachyos",
-  "source_hash": "20261124.01",
+  "source_hash": "300cdf29d83971e2",
   "legend": {
     "NOT_RUN": "never attempted",
     "PASS": "executed and passed",

@@ -60,12 +60,12 @@ tools/              macbook91-facetimehd-verify and macbook91-facetimehd-fetch-f
 tests/              run-tests.sh: hermetic, no root, no hardware. Hardware
                     checks are listed as BLOCKED and recorded in
                     docs/test-status.json when run on the test machine.
-release/<pkgver>/   the current release: PKGBUILD, .SRCINFO, source tarball,
-                    install scriptlet, upstream.lock, STATUS.txt and
-                    SHA256SUMS exactly as published. The built driver package
-                    is not tracked and not one of these files.
-                    promote-release.sh prunes older release directories;
-                    they are not part of this repository.
+release/<pkgver>/   the two newest releases, each with PKGBUILD, .SRCINFO,
+                    source tarball, install scriptlet, upstream.lock,
+                    STATUS.txt and SHA256SUMS exactly as published. The built
+                    driver package is not tracked and not one of these files.
+                    promote-release.sh keeps two and prunes older release
+                    directories; they are not part of this repository.
                     Apple's firmware is never here and never a release asset:
                     the user downloads it with
                     tools/macbook91-facetimehd-fetch-firmware.
@@ -78,10 +78,9 @@ docs/entwicklung/   developer pages: RESEARCH.md, HARDWARE.md (facts about
                     (design), FIRMWARE.md, NAMCAP.md, measurements/ (raw
                     data per test).
 docs/entwicklung/diag/
-                    sanitized diagnostic excerpts: system output and short
-                    excerpts of Apple's ACPI tables, quoted for
-                    interoperability research (no serials, no LUKS UUIDs,
-                    no MAC addresses).
+                    sanitized diagnostic excerpts: system output, kernel
+                    configuration and kernel log excerpts (no serials, no
+                    LUKS UUIDs, no MAC addresses).
 dist/, build/       gitignored output: tarball, packages, makepkg work area
                     build/arch (recreated for every build), the upstream clone
                     build/upstream and the development tree build/dev.

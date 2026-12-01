@@ -18,7 +18,8 @@ makepkg -si
 
 The first command must print three `OK` lines (`PKGBUILD`, the `.install` file, the tar); if one is
 missing or reads `FAILED`, do not run `makepkg`. Requirements: `base-devel`, `dkms`, the
-headers of every kernel you use and, for clang-built kernels (CachyOS), `clang`, `lld`, `llvm`. Details, other ways to build, removal: [docs/INSTALL.md](docs/INSTALL.md).
+headers of every kernel you use and, for clang-built kernels (CachyOS), `clang`, `lld`, `llvm`.
+Details, other ways to build, removal: [docs/INSTALL.md](docs/INSTALL.md).
 
 ## Get the firmware and check
 
@@ -50,7 +51,7 @@ PASS (0 warnings)
 ## What the patches add
 
 - **Suspend with the camera open.** S3 and s2idle no longer fail with `-EBUSY`; a running stream
-  continues after resume (gap about 2 s).
+  continues after resume (gap about 2 s after S3, about 3 s after s2idle).
 - **Recovery from a hung image processor.** A command timeout or a stream that stops delivering
   frames (2 s watchdog) restarts the chip with a full power cycle; stopping a stream on a hung
   chip takes at most 2 s instead of forever.

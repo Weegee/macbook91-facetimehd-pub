@@ -23,7 +23,7 @@ Marking: **VERIFIED** = seen in code, a primary source or a measurement. **NOT V
 
 ### V4L2 (fthd_v4l2.c)
 - YUYV only (e5a4f89/#346; enum_fmt :458-467, try_fmt :505-506). VERIFIED.
-- Sizes stepwise: width 320..sensor width in steps of 8, height 240..sensor height (:667-684); default format = native sensor size. VERIFIED.
+- Before patch 0017: Sizes stepwise: width 320..sensor width in steps of 8, height 240..sensor height (:667-684); default format = native sensor size. VERIFIED.
 - Frame interval only discrete 1/30 (:689-712); AE may lower the rate (85384e6). VERIFIED.
 - `G_SELECTION` returns the native sensor bounds (:643-662, cf632f3). VERIFIED.
 - Crop centred, then scaling (8c771b5); odd width/outside the sensor refused (7cde4b1, 3308511); `crop_set` now sets `cmd.y1` (fthd_isp.c:764). VERIFIED.
