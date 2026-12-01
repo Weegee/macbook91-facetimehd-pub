@@ -12,6 +12,8 @@ maintainer's private history. Runtime tests per release: `docs/test-status.json`
 - `macbook91-facetimehd-verify`: when the camera has no driver because the module started before
   the firmware was there, and when DKMS has no build for the running kernel, the line names the
   command that helps. `docs/INSTALL.md` says how to load the module again.
+- `macbook91-facetimehd-fetch-firmware` replaces the files in one step, so the driver never reads a
+  half-written firmware.
 
 ## 20261124.01 (2026-11-24)
 

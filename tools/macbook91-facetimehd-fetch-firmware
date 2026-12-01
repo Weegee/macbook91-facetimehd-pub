@@ -262,21 +262,26 @@ head -c $((7477241 + 515632)) "$T/ca" | tail -c 515632 > "$T/AppleCameraAssistan
 check "$T/AppleCameraInterface" $H_DRV AppleCameraInterface
 check "$T/AppleCameraAssistant" $H_ASST AppleCameraAssistant
 
-dd bs=1 skip=$FW_OFF count=$FW_LEN if="$T/AppleCameraInterface" status=none | gzip -dc > "$T/firmware.bin"
+dd if="$T/AppleCameraInterface" iflag=skip_bytes,count_bytes skip="$FW_OFF" count="$FW_LEN" bs=64K status=none | gzip -dc > "$T/firmware.bin"
 check "$T/firmware.bin" $H_FW firmware.bin
 names=()
 while read -r name off size sum; do
 	[ -n "$name" ] || continue
-	dd bs=1 skip="$off" count="$size" if="$T/AppleCameraAssistant" of="$T/$name" status=none
+	dd if="$T/AppleCameraAssistant" of="$T/$name" iflag=skip_bytes,count_bytes skip="$off" count="$size" bs=64K status=none
 	check "$T/$name" "$sum" "${name}_01XX.dat"
 	names+=("$name")
 done <<< "$SETFILES"
 
 say "Writing the files to $OUT"
 install -d -m755 "$OUT" || die "cannot create $OUT"
-install -m644 "$T/firmware.bin" "$OUT/firmware.bin"
+# The driver reads these files whenever it powers the camera on: write each under a
+# temporary name in the same directory and rename it into place.
+put() { # SRC DEST
+	install -m644 "$1" "$2.new" && mv -f "$2.new" "$2" || { rm -f "$2.new"; die "cannot write $2"; }
+}
+put "$T/firmware.bin" "$OUT/firmware.bin"
 for name in "${names[@]}"; do
-	install -m644 "$T/$name" "$OUT/${name}_01XX.dat"
+	put "$T/$name" "$OUT/${name}_01XX.dat"
 done
 
 if [ -n "$KEEP" ]; then

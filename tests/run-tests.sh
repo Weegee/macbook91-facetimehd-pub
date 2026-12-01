@@ -368,6 +368,7 @@ STUB
 	[ "$rc" = 0 ] && [ -z "$out" ] || { echo "-q run: exit $rc, output: $out"; return 1; }
 	[ "$(sha256sum < "$d/out/facetimehd/firmware.bin" | cut -d' ' -f1)" = "$(cat "$d/data/fw.sha")" ] &&
 	[ -s "$d/out/facetimehd/1675_01XX.dat" ] && [ "$(stat -c %a "$d/out/facetimehd/firmware.bin")" = 644 ] &&
+	[ "$(ls -A "$d/out/facetimehd" | wc -l)" = 2 ] &&
 	[ "$(stat -c %a "$d/keep")" = 700 ] && [ "$(ls "$d/keep" | wc -l)" = 2 ] || { echo "files or modes wrong"; return 1; }
 	# 2. normal run: stdout stays empty, the result line is on stderr
 	so=$(MOCKDIR=$d/data PATH="$d/stub:$PATH" bash "$d/fetch" --yes "$d/out2" 2>"$d/err2" </dev/null); rc=$?
