@@ -212,6 +212,23 @@ upgrade_msg_ok() {
 	grep -q 'macbook91-facetimehd: note: installed' <<<"$out" && grep -q 'note: camera firmware found' <<<"$out" || { echo "$out"; return 1; }
 }
 check "install message: an upgrade reports the version step and a missing firmware only" upgrade_msg_ok
+toolchain_note_ok() {
+	# The scriptlet names the missing compiler for a clang and a gcc kernel, and missing headers.
+	# A copy points it at fake module trees; PATH holds only grep and cat.
+	local f=packaging/arch/macbook91-facetimehd-dkms.install r=$T/tc out m
+	rm -rf "$r"; mkdir -p "$r/bin" "$r/clang/k1/build" "$r/gcc/k2/build" "$r/none"
+	ln -s "$(type -P grep)" "$r/bin/grep"; ln -s "$(type -P cat)" "$r/bin/cat"
+	echo CONFIG_CC_IS_CLANG=y > "$r/clang/k1/build/.config"
+	echo CONFIG_CC_IS_GCC=y > "$r/gcc/k2/build/.config"
+	for m in clang gcc none; do sed "s#/usr/lib/modules#$r/$m#g" "$f" > "$r/scriptlet-$m"; done
+	out=$(PATH="$r/bin" "$BASH" -c 'source "$1"; _toolchain_note' _ "$r/scriptlet-clang" 2>&1)
+	grep -q 'sudo pacman -S clang lld llvm' <<<"$out" || { echo "clang kernel without clang: $out"; return 1; }
+	out=$(PATH="$r/bin" "$BASH" -c 'source "$1"; _toolchain_note' _ "$r/scriptlet-gcc" 2>&1)
+	grep -q 'sudo pacman -S gcc$' <<<"$out" || { echo "gcc kernel without gcc: $out"; return 1; }
+	out=$(PATH="$r/bin" "$BASH" -c 'source "$1"; _toolchain_note' _ "$r/scriptlet-none" 2>&1)
+	grep -q 'warning: no kernel headers found' <<<"$out" || { echo "no headers: $out"; return 1; }
+}
+check "install message names a missing clang or gcc and missing kernel headers" toolchain_note_ok
 fw_blob_ok() {
 	# No tracked file may be one of the four Apple files the extractor pins (firmware.bin,
 	# the 1675 set file, AppleCameraInterface, AppleCameraAssistant). Text that names a hash is fine.
@@ -474,6 +491,29 @@ if [ -d build/upstream/.git ] || git ls-remote -q "$(awk '$1 == "driver.repo" {p
 		! make -s -C "$T/tamper" KDIR=/nonexistent check 2>/dev/null
 	}
 	check "the module Makefile refuses a modified source tree" tamper_ok
+	srcid_ok() {
+		# Kbuild (MODULE_VERSION) and macbook91-facetimehd-verify must derive the same source ID.
+		local k v
+		k=$(printf 'src := %s\ninclude %s/Kbuild\nall:\n\t@echo $(SRCID)\n' "$PWD/$MOD_DIR" "$PWD/$MOD_DIR" | make -s -f - all) || return 1
+		v=$(printf '%s\n' "$MOD_DIR"/fthd_*.c "$MOD_DIR"/fthd_*.h | LC_ALL=C sort | xargs cat | sha256sum | cut -c1-16)
+		[ -n "$k" ] && [ "$k" = "$v" ] || { echo "Kbuild SRCID '$k', verify formula '$v'"; return 1; }
+		grep -qF 'LC_ALL=C sort | xargs cat | sha256sum | cut -c1-16' tools/macbook91-facetimehd-verify ||
+			{ echo "verify no longer uses the formula this test compares"; return 1; }
+	}
+	check "Kbuild and the verify tool derive the same module source ID" srcid_ok
+	fu_refuse_ok() {
+		# fetch-upstream.sh refuses a patch the lockfile does not list and a patch that changed.
+		local r=$T/fu out p
+		rm -rf "$r"; mkdir -p "$r"; cp -a packaging patches VERSION "$r/"
+		cp patches/0017-*.patch "$r/patches/0099-extra.patch"
+		out=$("$r/packaging/fetch-upstream.sh" "$PWD/build/upstream" 2>&1) && { echo "unlisted patch accepted"; return 1; }
+		grep -q 'patch 0099 is not listed in packaging/upstream.lock' <<<"$out" || { echo "$out"; return 1; }
+		rm "$r/patches/0099-extra.patch"
+		p=$(ls "$r"/patches/0017-*.patch); echo >> "$p"
+		out=$("$r/packaging/fetch-upstream.sh" "$PWD/build/upstream" 2>&1) && { echo "modified patch accepted"; return 1; }
+		grep -q 'patch 0017 does not match its hash in packaging/upstream.lock' <<<"$out" || { echo "$out"; return 1; }
+	}
+	check "fetch-upstream.sh refuses an unlisted and a modified patch" fu_refuse_ok
 	KD=/lib/modules/$(uname -r)/build
 	if [ -r "$KD/.config" ]; then
 		build_ok() {
