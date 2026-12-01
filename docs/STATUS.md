@@ -24,8 +24,8 @@ Unless a line names another kernel, the default kernel of the record is 7.2.9-2-
 
 ## Not run
 
-- Hang recovery, `rmmod`, suspend and the error paths of patches 0013 to 0016 with those patches
-  (`hw.patch_0013`, `hw.patch_0014`, `hw.patch_0015_0016`: NOT_RUN).
+- Hang recovery, `rmmod`, suspend and the error paths of patches 0013 to 0016 and 0018 with those patches
+  (`hw.patch_0013`, `hw.patch_0014`, `hw.patch_0015_0016`, `hw.patch_0018`: NOT_RUN).
 - Capture and suspend on 7.3, so 7.3 is not in `TESTED-SERIES`.
 - Suspend on 6.18 (no suspend happened in that boot).
 - Battery effect of the idle power-off (only CPU package power on mains was measured),

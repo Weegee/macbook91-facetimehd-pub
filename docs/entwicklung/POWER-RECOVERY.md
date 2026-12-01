@@ -67,6 +67,7 @@ From the analysis of AppleCameraInterface/AppleCameraAssistant (macOS 10.12.6), 
 - `inject_hang` (write): halts the ISP CPU (test).
 - `debug` (write, upstream): debug command to the firmware; only while the firmware runs, otherwise `EIO` (since 0016; before, a kernel oops with a powered-off chip).
 - `channel_*` (read, upstream): ring buffers of the firmware channels; with a powered-off chip "firmware not running".
+- Without debugfs (for example `debugfs=off`) the probe logs "no debugfs directory" and continues without these files (since 0018). **VERIFIED** (code, build); not run on hardware.
 
 ## Limits and open points
 

@@ -1,0 +1,57 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Weegee <748975+Weegee@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 00:08:59 +0100
+Subject: [PATCH] drv: keep the camera when debugfs is missing, no recovery
+ after a failed probe
+
+A probe that brought the chip up failed when debugfs_create_dir()
+returned an error, for example with debugfs=off on the kernel command
+line: the camera was gone for a diagnostic directory. debugfs is for
+diagnosis only, so a failure is now logged and the probe goes on.
+
+When the probe failed after the bring-up (video device registration),
+the teardown asked the firmware to stop. A stop that times out marks the
+chip hung and queues the recovery work, which then ran on the freed
+dev_priv. The failure path now marks the device as removing under
+vb2_queue_lock, like remove, and cancels the recovery before it frees
+anything.
+---
+ fthd_drv.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/fthd_drv.c b/fthd_drv.c
+index 5dd27a2..41fb8ed 100644
+--- a/fthd_drv.c
++++ b/fthd_drv.c
+@@ -851,18 +851,25 @@ static int fthd_pci_probe(struct pci_dev *pdev,
+ 	if (ret)
+ 		goto fail_hw;
+ 
++	/* debugfs is for diagnosis only; the camera works without it */
+ 	ret = fthd_debugfs_init(dev_priv);
+ 	if (ret)
+-		goto fail_v4l2;
++		dev_info(&pdev->dev, "no debugfs directory (%d), continuing\n", ret);
+ 
+ 	mutex_lock(&dev_priv->vb2_queue_lock);
+ 	fthd_schedule_idle(dev_priv);
+ 	mutex_unlock(&dev_priv->vb2_queue_lock);
+ 	return 0;
+-fail_v4l2:
+-	fthd_v4l2_unregister(dev_priv);
+ fail_hw:
++	/*
++	 * A firmware stop that times out in the teardown queues a recovery;
++	 * it must not run once dev_priv is freed.
++	 */
++	mutex_lock(&dev_priv->vb2_queue_lock);
++	dev_priv->removing = true;
+ 	fthd_hw_teardown(dev_priv);
++	mutex_unlock(&dev_priv->vb2_queue_lock);
++	cancel_work_sync(&dev_priv->recover_work);
+ fail_pci:
+ 	pci_set_drvdata(pdev, NULL);
+ 	fthd_irq_uninstall(dev_priv);
+-- 
+2.56.1
+
