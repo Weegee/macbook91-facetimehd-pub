@@ -74,14 +74,22 @@ esac
 N=$((SECS / 10))
 
 for t in setpci turbostat; do
-	command -v "$t" >/dev/null 2>&1 || { err "$t is not installed" "Install it: sudo pacman -S $([ "$t" = setpci ] && echo pciutils || echo linux-tools)"; exit 1; }
+	command -v "$t" >/dev/null 2>&1 || { err "$t is not installed" "Install it: sudo pacman -S $([ "$t" = setpci ] && echo pciutils || echo turbostat)"; exit 1; }
 done
 [ "$(id -u)" = 0 ] || { err "reading PCI registers and turbostat need root" "Run it with sudo: sudo $0 $*"; exit 1; }
+# The results hold serial numbers, and root hands the directory to the caller: only a new or empty one.
+umask 077
+if [ -e "$O" ] && { [ ! -d "$O" ] || [ -n "$(ls -A -- "$O")" ]; }; then
+	err "$O exists and is not an empty directory" "Choose a new one, for example /var/tmp/$PROG-$(date +%F-%H%M)"
+	exit 1
+fi
 mkdir -p "$O" || { err "cannot create $O"; exit 1; }
 
+bat='' ts=''
 on_signal() { # INT or TERM
 	trap - "$1"
-	kill 0 2>/dev/null
+	# Only the two background jobs; kill 0 would hit this shell before the cleanup.
+	[ -z "$bat$ts" ] || kill $bat $ts 2>/dev/null
 	printf '\n%s: cancelled\n' "$PROG" >&2
 	chown -R "${SUDO_UID:-$(id -u)}:${SUDO_GID:-$(id -g)}" "$O"
 	kill -s "$1" "$$"
@@ -92,6 +100,12 @@ trap 'on_signal TERM' TERM
 printf '%s: measuring for %s s, writing to %s\n' "$PROG" "$((N * 10))" "$O" >&2
 setpci -s 03:00.0 0x4c.w > "$O/cam-pmcsr.txt"; setpci -s 03:00.0 CAP_EXP+0x10.w > "$O/cam-lnkctl.txt"; setpci -s 00:1d.1 CAP_EXP+0x10.w > "$O/rp10-lnkctl.txt"
 ( for _ in $(seq $((N*10))); do echo "$(date +%s) $(cat /sys/class/power_supply/BAT0/current_now) $(cat /sys/class/power_supply/BAT0/voltage_now)"; sleep 1; done ) > "$O/battery.txt" &
-turbostat --quiet --show Busy%,Bzy_MHz,Pkg%pc2,Pkg%pc3,Pkg%pc6,Pkg%pc7,Pkg%pc8,Pkg%pc9,PkgWatt,CorWatt -i 10 -n "$N" > "$O/turbostat.txt" 2>&1
-wait; chown -R "${SUDO_UID:-$(id -u)}:${SUDO_GID:-$(id -g)}" "$O"
+bat=$!
+# In the background, so that a signal is handled at once and not after the measurement.
+turbostat --quiet --show Busy%,Bzy_MHz,Pkg%pc2,Pkg%pc3,Pkg%pc6,Pkg%pc7,Pkg%pc8,Pkg%pc9,PkgWatt,CorWatt -i 10 -n "$N" > "$O/turbostat.txt" 2>&1 &
+ts=$!
+wait "$ts"; rc=$?
+wait "$bat"; bat='' ts=''
+chown -R "${SUDO_UID:-$(id -u)}:${SUDO_GID:-$(id -g)}" "$O"
+[ "$rc" = 0 ] || { err "turbostat failed (exit status $rc)" "Its output is in $O/turbostat.txt."; exit 1; }
 printf '%s: done, results in %s\n' "$PROG" "$O" >&2

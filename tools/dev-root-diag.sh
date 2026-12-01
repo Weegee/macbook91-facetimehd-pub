@@ -69,12 +69,24 @@ for t in dmidecode lspci; do
 	command -v "$t" >/dev/null 2>&1 || { err "$t is not installed" "Install it: sudo pacman -S $([ "$t" = dmidecode ] && echo dmidecode || echo pciutils)"; exit 1; }
 done
 [ "$(id -u)" = 0 ] || { err "dmidecode and the ACPI tables need root" "Run it with sudo: sudo $0 $O"; exit 1; }
+# The results hold serial numbers, and root hands the directory to the caller: only a new or empty one.
+umask 077
+if [ -e "$O" ] && { [ ! -d "$O" ] || [ -n "$(ls -A -- "$O")" ]; }; then
+	err "$O exists and is not an empty directory" "Choose a new one, for example /var/tmp/$PROG-$(date +%F-%H%M)"
+	exit 1
+fi
 mkdir -p "$O/acpi" || { err "cannot create $O"; exit 1; }
 
-dmidecode > "$O/dmidecode.txt" 2>&1
-lspci -vvv -nn -s 03:00.0 > "$O/lspci-cam-root.txt" 2>&1
-lspci -vvv -nn -s 00:1d.1 > "$O/lspci-rp10-root.txt" 2>&1
-lspci -xxxx -s 03:00.0 > "$O/lspci-cam-cfg.txt" 2>&1
-cp -r /sys/firmware/acpi/tables/. "$O/acpi/" 2>/dev/null
+failed=()
+dmidecode > "$O/dmidecode.txt" 2>&1 || failed+=(dmidecode.txt)
+lspci -vvv -nn -s 03:00.0 > "$O/lspci-cam-root.txt" 2>&1 || failed+=(lspci-cam-root.txt)
+lspci -vvv -nn -s 00:1d.1 > "$O/lspci-rp10-root.txt" 2>&1 || failed+=(lspci-rp10-root.txt)
+lspci -xxxx -s 03:00.0 > "$O/lspci-cam-cfg.txt" 2>&1 || failed+=(lspci-cam-cfg.txt)
+cp -r /sys/firmware/acpi/tables/. "$O/acpi/" 2>"$O/acpi-copy.err" || failed+=(acpi/)
+[ -s "$O/acpi-copy.err" ] || rm -f "$O/acpi-copy.err"
 chown -R "${SUDO_UID:-$(id -u)}:${SUDO_GID:-$(id -g)}" "$O"
+if [ "${#failed[@]}" -gt 0 ]; then
+	err "could not collect: ${failed[*]}" "The files in $O hold the error output."
+	exit 1
+fi
 printf '%s: done, results in %s\n' "$PROG" "$O" >&2
