@@ -9,6 +9,9 @@ maintainer's private history. Runtime tests per release: `docs/test-status.json`
 - Driver (patch 0018): the camera no longer disappears when debugfs is not available (for
   example `debugfs=off` on the kernel command line); a probe that fails after the camera
   started no longer leaves a recovery running on freed memory. Not run on hardware.
+- `macbook91-facetimehd-verify`: when the camera has no driver because the module started before
+  the firmware was there, and when DKMS has no build for the running kernel, the line names the
+  command that helps. `docs/INSTALL.md` says how to load the module again.
 
 ## 20261124.01 (2026-11-24)
 

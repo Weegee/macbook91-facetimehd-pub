@@ -73,6 +73,13 @@ same files.
    sudo modprobe macbook91-facetimehd
    ```
 
+   If the module was loaded before the firmware was there (for example at boot), the camera has no
+   driver until you load the module again:
+
+   ```sh
+   sudo modprobe -r macbook91-facetimehd && sudo modprobe macbook91-facetimehd
+   ```
+
 2. Run the check. It reads and changes nothing and needs no root; run it after every kernel
    update too. The last line must read `PASS`, with or without warnings:
 

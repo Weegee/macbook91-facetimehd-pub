@@ -179,7 +179,7 @@ if command -v dkms >/dev/null 2>&1; then
 	st=$(dkms status "$PKG" -k "$(uname -r)" 2>/dev/null)
 	case "$st" in
 		*installed*) pass "DKMS: $st" ;;
-		"") fail "DKMS has no build of $PKG for $(uname -r)" ;;
+		"") fail "DKMS has no build of $PKG for $(uname -r) (build it: sudo dkms autoinstall -k $(uname -r))" ;;
 		*) fail "DKMS: $st" ;;
 	esac
 else
@@ -195,7 +195,14 @@ if [ -z "$dev" ]; then
 	fail "no PCI device $PCI_ID found"
 else
 	drv=$(basename "$(readlink "$dev/driver" 2>/dev/null)" 2>/dev/null)
-	[ "$drv" = "$MOD" ] && pass "$(basename "$dev") is bound to $MOD" || fail "$(basename "$dev") is bound to '${drv:-nothing}', not $MOD"
+	if [ "$drv" = "$MOD" ]; then
+		pass "$(basename "$dev") is bound to $MOD"
+	elif [ -z "$drv" ] && [ -d /sys/module/$MOD ]; then
+		# Typical cause: the module was loaded before the firmware was there.
+		fail "$(basename "$dev") has no driver: $MOD did not start (journalctl -k -b | grep $MOD; to retry: sudo modprobe -r $PKG && sudo modprobe $PKG)"
+	else
+		fail "$(basename "$dev") is bound to '${drv:-nothing}', not $MOD"
+	fi
 fi
 [ -d /sys/module/facetimehd ] && fail "upstream module facetimehd is loaded as well; remove it"
 
