@@ -33,5 +33,6 @@ Unless a line names another kernel, the default kernel of the record is 7.2.9-2-
   hibernation, DMABUF streaming, a real (not injected) firmware hang.
 
 Every release since 20261013.02 was released without the hardware gate, including the current
-20261124.01, which has not run on hardware; the driver evidence above carries over because the module
-source is unchanged since 20261021.01 (source ID 949038441c655353 up to 20261124.01).
+20261202.01, which has not run on hardware. The module source was unchanged from 20261021.01 up to
+20261124.01 (source ID 949038441c655353); 20261202.01 adds patch 0018, so the driver evidence above
+covers the module without it and patch 0018 is NOT_RUN (`hw.patch_0018`).

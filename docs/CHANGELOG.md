@@ -4,7 +4,10 @@ Versions have the form YYYYMMDD.NN (release date, NN counts releases that day). 
 is v<version>. Entries say what changes for users. Commit hashes before 20261021.01 belong to the
 maintainer's private history. Runtime tests per release: `docs/test-status.json`.
 
-## Unreleased
+## 20261202.01 (2026-12-02)
+
+Driver change: patch 0018 is new (patches 0001-0018, same upstream commit c9b063a). Not run on
+hardware.
 
 - Driver (patch 0018): the camera no longer disappears when debugfs is not available (for
   example `debugfs=off` on the kernel command line); a probe that fails after the camera
