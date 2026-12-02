@@ -1,30 +1,24 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# Messages of macbook91-facetimehd.
 # This file is distributed under the same license as the macbook91-facetimehd package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: macbook91-facetimehd 20261202.01\n"
 "Report-Msgid-Bugs-To: https://github.com/Weegee/macbook91-facetimehd-pub/"
 "issues\n"
-"POT-Creation-Date: 2026-12-02 08:30+0100\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: none\n"
+"Language-Team: none\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: tools/macbook91-facetimehd-verify:58
+#: tools/macbook91-facetimehd-verify:60
 #, sh-printf-format
 msgid "Usage: %s [--no-capture]"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:59
+#: tools/macbook91-facetimehd-verify:61
 msgid ""
 "Checks the MacBook9,1 FaceTime HD camera after installing or updating\n"
 "macbook91-facetimehd-dkms and ends with one PASS or FAIL line. Read-only "
@@ -33,7 +27,7 @@ msgid ""
 "recording."
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:63
+#: tools/macbook91-facetimehd-verify:65
 #, sh-printf-format
 msgid ""
 "Examples:\n"
@@ -41,7 +35,7 @@ msgid ""
 "  %s --no-capture    skip the capture and the idle power-off check"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:66
+#: tools/macbook91-facetimehd-verify:68
 msgid ""
 "Options:\n"
 "      --no-capture   do not capture frames (the capture needs v4l-utils)\n"
@@ -49,7 +43,7 @@ msgid ""
 "  -V, --version      version"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:70
+#: tools/macbook91-facetimehd-verify:72
 msgid ""
 "Output:\n"
 "  One line per check on stdout, marked PASS, FAIL, WARN or ....\n"
@@ -61,7 +55,7 @@ msgid ""
 "  A pipe, a file and NO_COLOR get the plain lines."
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:76
+#: tools/macbook91-facetimehd-verify:78
 msgid ""
 "Exit status:\n"
 "  0    PASS, warnings allowed\n"
@@ -70,244 +64,244 @@ msgid ""
 "  130  interrupted by SIGINT (143 by SIGTERM)"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:81
-#: tools/macbook91-facetimehd-fetch-firmware:101
-#: tools/macbook91-facetimehd-kernel-series:100
+#: tools/macbook91-facetimehd-verify:83
+#: tools/macbook91-facetimehd-fetch-firmware:103
+#: tools/macbook91-facetimehd-kernel-series:102
 #, sh-printf-format
 msgid "Docs and bug reports: %s"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:87
+#: tools/macbook91-facetimehd-verify:89
 #, sh-printf-format
 msgid "Example: %s --no-capture"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:87
-#: tools/macbook91-facetimehd-fetch-firmware:125
-#: tools/macbook91-facetimehd-kernel-series:74
+#: tools/macbook91-facetimehd-verify:89
+#: tools/macbook91-facetimehd-fetch-firmware:127
+#: tools/macbook91-facetimehd-kernel-series:76
 #, sh-printf-format
 msgid "Help: %s --help"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:103 tools/macbook91-facetimehd-verify:104
-#: tools/macbook91-facetimehd-fetch-firmware:154
+#: tools/macbook91-facetimehd-verify:105 tools/macbook91-facetimehd-verify:106
+#: tools/macbook91-facetimehd-fetch-firmware:156
 #, sh-printf-format
 msgid "unknown option '%s'"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:105
+#: tools/macbook91-facetimehd-verify:107
 #, sh-printf-format
 msgid "unexpected argument '%s'"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:111
-#: tools/macbook91-facetimehd-fetch-firmware:225
+#: tools/macbook91-facetimehd-verify:113
+#: tools/macbook91-facetimehd-fetch-firmware:227
 msgid "cancelled"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:118
+#: tools/macbook91-facetimehd-verify:120
 #, sh-printf-format
 msgid "%s warning"
 msgid_plural "%s warnings"
 msgstr[0] ""
 msgstr[1] ""
 
-#: tools/macbook91-facetimehd-verify:119
+#: tools/macbook91-facetimehd-verify:121
 #, sh-printf-format
 msgid "%s error line"
 msgid_plural "%s error lines"
 msgstr[0] ""
 msgstr[1] ""
 
-#: tools/macbook91-facetimehd-verify:120
+#: tools/macbook91-facetimehd-verify:122
 #, sh-printf-format
 msgid "%s workqueue warning"
 msgid_plural "%s workqueue warnings"
 msgstr[0] ""
 msgstr[1] ""
 
-#: tools/macbook91-facetimehd-verify:158
+#: tools/macbook91-facetimehd-verify:160
 #, sh-printf-format
 msgid "%s verify (%s)"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:162
+#: tools/macbook91-facetimehd-verify:164
 #, sh-printf-format
 msgid "machine is %s"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:162
+#: tools/macbook91-facetimehd-verify:164
 #, sh-printf-format
 msgid "machine is '%s', not %s"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:162
+#: tools/macbook91-facetimehd-verify:164
 #: packaging/arch/macbook91-facetimehd-dkms.install:148
 msgid "unknown"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:168
+#: tools/macbook91-facetimehd-verify:170
 #, sh-printf-format
 msgid "%s-dkms %s installed"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:168
+#: tools/macbook91-facetimehd-verify:170
 #, sh-printf-format
 msgid "%s-dkms is not installed"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:177
+#: tools/macbook91-facetimehd-verify:179
 msgid "missing"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:179
+#: tools/macbook91-facetimehd-verify:181
 msgid "modified"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:182
+#: tools/macbook91-facetimehd-verify:184
 msgid "firmware 5.60.0 and set file 1675 match their pinned SHA256"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:183
+#: tools/macbook91-facetimehd-verify:185
 #, sh-printf-format
 msgid ""
 "firmware in %s:%s (download it: sudo macbook91-facetimehd-fetch-firmware)"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:190
+#: tools/macbook91-facetimehd-verify:192
 #, sh-printf-format
 msgid "DKMS has no build of %s for %s (build it: sudo dkms autoinstall -k %s)"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:194
+#: tools/macbook91-facetimehd-verify:196
 msgid "dkms is not installed"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:203
+#: tools/macbook91-facetimehd-verify:205
 #, sh-printf-format
 msgid "no PCI device %s found"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:207
+#: tools/macbook91-facetimehd-verify:209
 #, sh-printf-format
 msgid "%s is bound to %s"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:210
+#: tools/macbook91-facetimehd-verify:212
 #, sh-printf-format
 msgid ""
 "%s has no driver: %s did not start (journalctl -k -b | grep %s; to retry: "
 "sudo modprobe -r %s && sudo modprobe %s)"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:212
+#: tools/macbook91-facetimehd-verify:214
 #, sh-printf-format
 msgid "%s is bound to '%s', not %s"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:212
+#: tools/macbook91-facetimehd-verify:214
 msgid "nothing"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:215
+#: tools/macbook91-facetimehd-verify:217
 msgid "upstream module facetimehd is loaded as well; remove it"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:223
+#: tools/macbook91-facetimehd-verify:225
 #, sh-printf-format
 msgid "loaded module is %s (= /usr/src/%s-%s)"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:224
+#: tools/macbook91-facetimehd-verify:226
 #, sh-printf-format
 msgid "loaded module reports '%s', installed source is %s (reboot or reload)"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:224 tools/macbook91-facetimehd-verify:226
+#: tools/macbook91-facetimehd-verify:226 tools/macbook91-facetimehd-verify:228
 msgid "no version"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:226
+#: tools/macbook91-facetimehd-verify:228
 #, sh-printf-format
 msgid "loaded module reports '%s'"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:229
+#: tools/macbook91-facetimehd-verify:231
 #, sh-printf-format
 msgid "module %s is not loaded (sudo modprobe %s)"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:238
+#: tools/macbook91-facetimehd-verify:240
 msgid "no video device for the camera"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:240
+#: tools/macbook91-facetimehd-verify:242
 msgid "capture skipped (--no-capture)"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:242
+#: tools/macbook91-facetimehd-verify:244
 msgid "v4l-utils not installed; capture not checked"
-msgstr ""
-
-#: tools/macbook91-facetimehd-verify:249
-#, sh-printf-format
-msgid "captured 60 frames from %s in %s ms"
 msgstr ""
 
 #: tools/macbook91-facetimehd-verify:251
 #, sh-printf-format
+msgid "captured 60 frames from %s in %s ms"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:253
+#, sh-printf-format
 msgid "%s is in use by another program; capture not checked"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:254
+#: tools/macbook91-facetimehd-verify:256
 #, sh-printf-format
 msgid "capture from %s: rc=%s, %s of 60 frames"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:260
+#: tools/macbook91-facetimehd-verify:262
 #, sh-printf-format
 msgid "idle power-off not checked (idle_poweroff_ms=%s is over 30 s)"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:265
+#: tools/macbook91-facetimehd-verify:267
 #, sh-printf-format
 msgid "camera powered off after %s ms idle"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:266
+#: tools/macbook91-facetimehd-verify:268
 #, sh-printf-format
 msgid "camera still powered %s ms after the stream (in use elsewhere?)"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:277
+#: tools/macbook91-facetimehd-verify:279
 #, sh-printf-format
 msgid "kernel log: no %s errors this boot"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:278
+#: tools/macbook91-facetimehd-verify:280
 #, sh-printf-format
 msgid "kernel log: %s, %s, %s naming %s (journalctl -k -b | grep %s)"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:280
+#: tools/macbook91-facetimehd-verify:282
 msgid "kernel log not readable for this user"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:285
+#: tools/macbook91-facetimehd-verify:287
 msgid "To check:"
 msgstr ""
 
-#: tools/macbook91-facetimehd-verify:294
+#: tools/macbook91-facetimehd-verify:296
 #, sh-printf-format
 msgid "%s failed"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:72
+#: tools/macbook91-facetimehd-fetch-firmware:74
 #, sh-printf-format
 msgid "Usage: %s [OPTIONS] [OUTDIR [KEEPDIR]]"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:73
+#: tools/macbook91-facetimehd-fetch-firmware:75
 msgid ""
 "Downloads Apple's camera firmware 5.60.0 and the sensor set file 1675 for "
 "the\n"
@@ -319,7 +313,7 @@ msgid ""
 "terms; the command asks for an explicit \"yes\" first."
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:78
+#: tools/macbook91-facetimehd-fetch-firmware:80
 #, sh-printf-format
 msgid ""
 "Examples:\n"
@@ -328,7 +322,7 @@ msgid ""
 "  %s -y -o ~/fw     write to ~/fw/facetimehd instead of %s"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:82
+#: tools/macbook91-facetimehd-fetch-firmware:84
 #, sh-printf-format
 msgid ""
 "Options:\n"
@@ -346,20 +340,20 @@ msgid ""
 "  -V, --version      version"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:92
+#: tools/macbook91-facetimehd-fetch-firmware:94
 msgid ""
 "OUTDIR and KEEPDIR as positional arguments mean the same as --output and --"
 "keep."
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:93
+#: tools/macbook91-facetimehd-fetch-firmware:95
 msgid ""
 "Files:\n"
 "  OUTDIR/facetimehd/firmware.bin    firmware 5.60.0\n"
 "  OUTDIR/facetimehd/1675_01XX.dat   sensor set file 1675"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:96
+#: tools/macbook91-facetimehd-fetch-firmware:98
 msgid ""
 "Exit status:\n"
 "  0    files written\n"
@@ -368,111 +362,111 @@ msgid ""
 "  130  interrupted by SIGINT (143 by SIGTERM)"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:125
+#: tools/macbook91-facetimehd-fetch-firmware:127
 #, sh-printf-format
 msgid "Example: sudo %s"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:141
+#: tools/macbook91-facetimehd-fetch-firmware:143
 #, sh-printf-format
 msgid "option '%s' needs a value"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:160
+#: tools/macbook91-facetimehd-fetch-firmware:162
 #, sh-printf-format
 msgid "too many arguments: %s"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:162
+#: tools/macbook91-facetimehd-fetch-firmware:164
 #, sh-printf-format
 msgid "the output directory is given twice: '%s' and '%s'"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:162
+#: tools/macbook91-facetimehd-fetch-firmware:164
 msgid "Use either --output DIR or OUTDIR."
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:165
+#: tools/macbook91-facetimehd-fetch-firmware:167
 #, sh-printf-format
 msgid "the keep directory is given twice: '%s' and '%s'"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:165
+#: tools/macbook91-facetimehd-fetch-firmware:167
 msgid "Use either --keep DIR or KEEPDIR."
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:168
+#: tools/macbook91-facetimehd-fetch-firmware:170
 #, sh-printf-format
 msgid "--timeout %s is out of range 1 to 3600 seconds"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:180
+#: tools/macbook91-facetimehd-fetch-firmware:182
 #, sh-printf-format
 msgid "a required tool is missing: %s"
 msgid_plural "required tools are missing: %s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:181
+#: tools/macbook91-facetimehd-fetch-firmware:183
 #, sh-printf-format
 msgid "Install it: sudo pacman -S %s"
 msgid_plural "Install them: sudo pacman -S %s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:189
-#: tools/macbook91-facetimehd-fetch-firmware:192
+#: tools/macbook91-facetimehd-fetch-firmware:191
+#: tools/macbook91-facetimehd-fetch-firmware:194
 #, sh-printf-format
 msgid "cannot write to %s: permission denied"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:190
+#: tools/macbook91-facetimehd-fetch-firmware:192
 #, sh-printf-format
 msgid "Run it as root: sudo %s"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:191
+#: tools/macbook91-facetimehd-fetch-firmware:193
 #, sh-printf-format
 msgid "Or choose a directory you can write to: %s -o DIR"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:193
+#: tools/macbook91-facetimehd-fetch-firmware:195
 #, sh-printf-format
 msgid "Choose a directory you can write to: %s --keep DIR"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:197
+#: tools/macbook91-facetimehd-fetch-firmware:199
 msgid "--no-input is set"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:197
+#: tools/macbook91-facetimehd-fetch-firmware:199
 msgid "there is no terminal"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:198
+#: tools/macbook91-facetimehd-fetch-firmware:200
 #, sh-printf-format
 msgid "confirmation needed, but %s"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:199
+#: tools/macbook91-facetimehd-fetch-firmware:201
 msgid "--yes confirms that you download Apple's firmware from Apple's servers"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:200
+#: tools/macbook91-facetimehd-fetch-firmware:202
 msgid "under Apple's license terms and use it at your own responsibility."
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:201
+#: tools/macbook91-facetimehd-fetch-firmware:203
 msgid ""
 "Nothing was downloaded. Run it again with --yes, or from a terminal to read "
 "the notice first."
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:205
+#: tools/macbook91-facetimehd-fetch-firmware:207
 msgid "this downloads Apple software and extracts Apple's firmware"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:206
+#: tools/macbook91-facetimehd-fetch-firmware:208
 msgid ""
 "  The FaceTime HD camera needs Apple's firmware. This command downloads "
 "about\n"
@@ -480,7 +474,7 @@ msgid ""
 "  (updates.cdn-apple.com) and extracts the camera firmware from it."
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:209
+#: tools/macbook91-facetimehd-fetch-firmware:211
 msgid ""
 "  The firmware is Apple's proprietary software under Apple's license terms.\n"
 "  This project does not distribute it and has not verified whether Apple's\n"
@@ -488,106 +482,106 @@ msgid ""
 "  your own responsibility."
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:217
+#: tools/macbook91-facetimehd-fetch-firmware:219
 msgid "Type yes to continue: "
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:218
+#: tools/macbook91-facetimehd-fetch-firmware:220
 msgid "cancelled, nothing downloaded"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:237
+#: tools/macbook91-facetimehd-fetch-firmware:239
 #, sh-printf-format
 msgid "Downloading part %s of 3 from updates.cdn-apple.com (Ctrl+C cancels)"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:238
+#: tools/macbook91-facetimehd-fetch-firmware:240
 #, sh-printf-format
 msgid "Downloading part %s of 3 from updates.cdn-apple.com"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:245
+#: tools/macbook91-facetimehd-fetch-firmware:247
 msgid "download from updates.cdn-apple.com failed"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:246
+#: tools/macbook91-facetimehd-fetch-firmware:248
 msgid "the downloaded data could not be decompressed (xz)"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:247
+#: tools/macbook91-facetimehd-fetch-firmware:249
 #, sh-printf-format
 msgid ""
 "Check the network connection and run the command again. --timeout SEC "
 "changes the %s s limit for a stalled download."
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:252
+#: tools/macbook91-facetimehd-fetch-firmware:254
 #, sh-printf-format
 msgid "%s does not match its pinned SHA256"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:253
+#: tools/macbook91-facetimehd-fetch-firmware:255
 #, sh-printf-format
 msgid ""
 "The download is incomplete, or Apple changed the file. Nothing was written "
 "to %s."
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:254
+#: tools/macbook91-facetimehd-fetch-firmware:256
 #, sh-printf-format
 msgid "Run the command again. If it repeats, report it: %s"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:257
+#: tools/macbook91-facetimehd-fetch-firmware:259
 msgid ""
 "Getting the camera firmware from Apple's macOS 10.12.6 combo update (about "
 "18 MB)"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:261
+#: tools/macbook91-facetimehd-fetch-firmware:263
 msgid "Checking the downloaded files against their pinned SHA256"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:277
+#: tools/macbook91-facetimehd-fetch-firmware:279
 #, sh-printf-format
 msgid "Writing the files to %s"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:278
+#: tools/macbook91-facetimehd-fetch-firmware:280
 #, sh-printf-format
 msgid "cannot create %s"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:282
+#: tools/macbook91-facetimehd-fetch-firmware:284
 #, sh-printf-format
 msgid "cannot write %s"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:292
+#: tools/macbook91-facetimehd-fetch-firmware:294
 #, sh-printf-format
 msgid "Kept AppleCameraInterface and AppleCameraAssistant in %s"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:294
+#: tools/macbook91-facetimehd-fetch-firmware:296
 #, sh-printf-format
 msgid "firmware 5.60.0 and 1675_01XX.dat verified and written to %s"
 msgstr ""
 
-#: tools/macbook91-facetimehd-fetch-firmware:295
+#: tools/macbook91-facetimehd-fetch-firmware:297
 msgid "Next: macbook91-facetimehd-verify"
 msgstr ""
 
-#: tools/macbook91-facetimehd-kernel-series:74
+#: tools/macbook91-facetimehd-kernel-series:76
 #, sh-printf-format
 msgid "Example: %s --list"
 msgstr ""
 
-#: tools/macbook91-facetimehd-kernel-series:78
+#: tools/macbook91-facetimehd-kernel-series:80
 #, sh-printf-format
 msgid "Usage: %s (--list|--hook) [--series-file FILE] [--modules-root DIR]"
 msgstr ""
 
-#: tools/macbook91-facetimehd-kernel-series:79
+#: tools/macbook91-facetimehd-kernel-series:81
 msgid ""
 "Reports on which Linux kernel series the macbook91-facetimehd camera driver\n"
 "has been tested. The pacman hook calls it after kernel and driver "
@@ -595,7 +589,7 @@ msgid ""
 "It builds and blocks nothing."
 msgstr ""
 
-#: tools/macbook91-facetimehd-kernel-series:82
+#: tools/macbook91-facetimehd-kernel-series:84
 #, sh-printf-format
 msgid ""
 "Examples:\n"
@@ -603,7 +597,7 @@ msgid ""
 "  %s --hook    a note for each installed kernel of an untested series"
 msgstr ""
 
-#: tools/macbook91-facetimehd-kernel-series:85
+#: tools/macbook91-facetimehd-kernel-series:87
 msgid ""
 "Options:\n"
 "      --list               print the tested series, space-separated, on "
@@ -619,14 +613,14 @@ msgid ""
 "  -V, --version            version"
 msgstr ""
 
-#: tools/macbook91-facetimehd-kernel-series:94
+#: tools/macbook91-facetimehd-kernel-series:96
 msgid ""
 "Files:\n"
 "  /usr/src/macbook91-facetimehd-VERSION/TESTED-SERIES   the list of tested "
 "series"
 msgstr ""
 
-#: tools/macbook91-facetimehd-kernel-series:96
+#: tools/macbook91-facetimehd-kernel-series:98
 msgid ""
 "Exit status:\n"
 "  0  success, with or without notes\n"
@@ -634,54 +628,54 @@ msgid ""
 "  2  usage error"
 msgstr ""
 
-#: tools/macbook91-facetimehd-kernel-series:115
+#: tools/macbook91-facetimehd-kernel-series:117
 msgid "--series-file needs a file"
 msgstr ""
 
-#: tools/macbook91-facetimehd-kernel-series:118
+#: tools/macbook91-facetimehd-kernel-series:120
 msgid "--modules-root needs a directory"
 msgstr ""
 
-#: tools/macbook91-facetimehd-kernel-series:120
+#: tools/macbook91-facetimehd-kernel-series:122
 #, sh-printf-format
 msgid "unknown argument '%s'"
 msgstr ""
 
-#: tools/macbook91-facetimehd-kernel-series:123
+#: tools/macbook91-facetimehd-kernel-series:125
 msgid "no mode given; use --list or --hook"
 msgstr ""
 
-#: tools/macbook91-facetimehd-kernel-series:125
+#: tools/macbook91-facetimehd-kernel-series:127
 #, sh-printf-format
 msgid "cannot read the list of tested kernel series, %s"
 msgstr ""
 
-#: tools/macbook91-facetimehd-kernel-series:129
+#: tools/macbook91-facetimehd-kernel-series:131
 #, sh-printf-format
 msgid "malformed series '%s' in %s"
 msgstr ""
 
-#: tools/macbook91-facetimehd-kernel-series:132
+#: tools/macbook91-facetimehd-kernel-series:134
 #, sh-printf-format
 msgid "%s lists no series"
 msgstr ""
 
-#: tools/macbook91-facetimehd-kernel-series:154
+#: tools/macbook91-facetimehd-kernel-series:156
 #, sh-printf-format
 msgid "Linux %s (kernel %s)"
 msgstr ""
 
-#: tools/macbook91-facetimehd-kernel-series:156
+#: tools/macbook91-facetimehd-kernel-series:158
 #, sh-printf-format
 msgid "kernel %s"
 msgstr ""
 
-#: tools/macbook91-facetimehd-kernel-series:159
+#: tools/macbook91-facetimehd-kernel-series:161
 #, sh-printf-format
 msgid "the camera driver is not tested on %s; tested series: %s"
 msgstr ""
 
-#: tools/macbook91-facetimehd-kernel-series:160
+#: tools/macbook91-facetimehd-kernel-series:162
 msgid "If the camera misbehaves on that kernel, boot the LTS kernel."
 msgstr ""
 

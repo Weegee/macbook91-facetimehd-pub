@@ -54,6 +54,11 @@ pot:
 	xgettext -L Shell --from-code=UTF-8 -kT:1 -kTL:1 -kngettext:1,2 --package-name=$(NAME) \
 		--package-version=$(VERSION) --msgid-bugs-address=https://github.com/Weegee/macbook91-facetimehd-pub/issues \
 		-o $(POT) $(MSGSRC)
+	sed -i -e 's/^# SOME DESCRIPTIVE TITLE\./# Messages of $(NAME)./' \
+		-e '/^# Copyright (C) YEAR/d' -e '/^# FIRST AUTHOR/d' -e '/^#, fuzzy$$/d' \
+		-e '/^"POT-Creation-Date:/d' -e '/^"PO-Revision-Date:/d' \
+		-e 's/^"Last-Translator: .*/"Last-Translator: none\\n"/' -e 's/^"Language-Team: .*/"Language-Team: none\\n"/' \
+		-e 's/charset=CHARSET/charset=UTF-8/' -e '/^"Plural-Forms: nplurals=INTEGER/d' $(POT)
 	for po in $(POS); do msgmerge -q --update --backup=none $$po $(POT); done
 
 install:
