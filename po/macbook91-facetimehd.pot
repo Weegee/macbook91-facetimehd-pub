@@ -1,0 +1,819 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the macbook91-facetimehd package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: macbook91-facetimehd 20261202.01\n"
+"Report-Msgid-Bugs-To: https://github.com/Weegee/macbook91-facetimehd-pub/"
+"issues\n"
+"POT-Creation-Date: 2026-12-02 08:30+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: tools/macbook91-facetimehd-verify:58
+#, sh-printf-format
+msgid "Usage: %s [--no-capture]"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:59
+msgid ""
+"Checks the MacBook9,1 FaceTime HD camera after installing or updating\n"
+"macbook91-facetimehd-dkms and ends with one PASS or FAIL line. Read-only "
+"and\n"
+"unprivileged: it changes no setting, loads or unloads nothing and keeps no\n"
+"recording."
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:63
+#, sh-printf-format
+msgid ""
+"Examples:\n"
+"  %s                 full check, including a short capture\n"
+"  %s --no-capture    skip the capture and the idle power-off check"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:66
+msgid ""
+"Options:\n"
+"      --no-capture   do not capture frames (the capture needs v4l-utils)\n"
+"  -h, --help         this help\n"
+"  -V, --version      version"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:70
+msgid ""
+"Output:\n"
+"  One line per check on stdout, marked PASS, FAIL, WARN or ....\n"
+"  The last line is PASS (N warnings) or FAIL (N failed, N warnings).\n"
+"  On a terminal the lines use symbols and colour instead, problems are "
+"marked\n"
+"  in the first column and repeated under \"To check:\" before the last "
+"line.\n"
+"  A pipe, a file and NO_COLOR get the plain lines."
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:76
+msgid ""
+"Exit status:\n"
+"  0    PASS, warnings allowed\n"
+"  1    at least one check failed\n"
+"  2    usage error\n"
+"  130  interrupted by SIGINT (143 by SIGTERM)"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:81
+#: tools/macbook91-facetimehd-fetch-firmware:101
+#: tools/macbook91-facetimehd-kernel-series:100
+#, sh-printf-format
+msgid "Docs and bug reports: %s"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:87
+#, sh-printf-format
+msgid "Example: %s --no-capture"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:87
+#: tools/macbook91-facetimehd-fetch-firmware:125
+#: tools/macbook91-facetimehd-kernel-series:74
+#, sh-printf-format
+msgid "Help: %s --help"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:103 tools/macbook91-facetimehd-verify:104
+#: tools/macbook91-facetimehd-fetch-firmware:154
+#, sh-printf-format
+msgid "unknown option '%s'"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:105
+#, sh-printf-format
+msgid "unexpected argument '%s'"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:111
+#: tools/macbook91-facetimehd-fetch-firmware:225
+msgid "cancelled"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:118
+#, sh-printf-format
+msgid "%s warning"
+msgid_plural "%s warnings"
+msgstr[0] ""
+msgstr[1] ""
+
+#: tools/macbook91-facetimehd-verify:119
+#, sh-printf-format
+msgid "%s error line"
+msgid_plural "%s error lines"
+msgstr[0] ""
+msgstr[1] ""
+
+#: tools/macbook91-facetimehd-verify:120
+#, sh-printf-format
+msgid "%s workqueue warning"
+msgid_plural "%s workqueue warnings"
+msgstr[0] ""
+msgstr[1] ""
+
+#: tools/macbook91-facetimehd-verify:158
+#, sh-printf-format
+msgid "%s verify (%s)"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:162
+#, sh-printf-format
+msgid "machine is %s"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:162
+#, sh-printf-format
+msgid "machine is '%s', not %s"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:162
+#: packaging/arch/macbook91-facetimehd-dkms.install:148
+msgid "unknown"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:168
+#, sh-printf-format
+msgid "%s-dkms %s installed"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:168
+#, sh-printf-format
+msgid "%s-dkms is not installed"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:177
+msgid "missing"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:179
+msgid "modified"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:182
+msgid "firmware 5.60.0 and set file 1675 match their pinned SHA256"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:183
+#, sh-printf-format
+msgid ""
+"firmware in %s:%s (download it: sudo macbook91-facetimehd-fetch-firmware)"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:190
+#, sh-printf-format
+msgid "DKMS has no build of %s for %s (build it: sudo dkms autoinstall -k %s)"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:194
+msgid "dkms is not installed"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:203
+#, sh-printf-format
+msgid "no PCI device %s found"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:207
+#, sh-printf-format
+msgid "%s is bound to %s"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:210
+#, sh-printf-format
+msgid ""
+"%s has no driver: %s did not start (journalctl -k -b | grep %s; to retry: "
+"sudo modprobe -r %s && sudo modprobe %s)"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:212
+#, sh-printf-format
+msgid "%s is bound to '%s', not %s"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:212
+msgid "nothing"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:215
+msgid "upstream module facetimehd is loaded as well; remove it"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:223
+#, sh-printf-format
+msgid "loaded module is %s (= /usr/src/%s-%s)"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:224
+#, sh-printf-format
+msgid "loaded module reports '%s', installed source is %s (reboot or reload)"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:224 tools/macbook91-facetimehd-verify:226
+msgid "no version"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:226
+#, sh-printf-format
+msgid "loaded module reports '%s'"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:229
+#, sh-printf-format
+msgid "module %s is not loaded (sudo modprobe %s)"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:238
+msgid "no video device for the camera"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:240
+msgid "capture skipped (--no-capture)"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:242
+msgid "v4l-utils not installed; capture not checked"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:249
+#, sh-printf-format
+msgid "captured 60 frames from %s in %s ms"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:251
+#, sh-printf-format
+msgid "%s is in use by another program; capture not checked"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:254
+#, sh-printf-format
+msgid "capture from %s: rc=%s, %s of 60 frames"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:260
+#, sh-printf-format
+msgid "idle power-off not checked (idle_poweroff_ms=%s is over 30 s)"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:265
+#, sh-printf-format
+msgid "camera powered off after %s ms idle"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:266
+#, sh-printf-format
+msgid "camera still powered %s ms after the stream (in use elsewhere?)"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:277
+#, sh-printf-format
+msgid "kernel log: no %s errors this boot"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:278
+#, sh-printf-format
+msgid "kernel log: %s, %s, %s naming %s (journalctl -k -b | grep %s)"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:280
+msgid "kernel log not readable for this user"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:285
+msgid "To check:"
+msgstr ""
+
+#: tools/macbook91-facetimehd-verify:294
+#, sh-printf-format
+msgid "%s failed"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:72
+#, sh-printf-format
+msgid "Usage: %s [OPTIONS] [OUTDIR [KEEPDIR]]"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:73
+msgid ""
+"Downloads Apple's camera firmware 5.60.0 and the sensor set file 1675 for "
+"the\n"
+"FaceTime HD camera from Apple's macOS 10.12.6 combo update (about 18 MB, "
+"HTTPS\n"
+"range requests), checks every file against a pinned SHA256 and writes them "
+"to\n"
+"OUTDIR/facetimehd. The firmware is Apple's software under Apple's license\n"
+"terms; the command asks for an explicit \"yes\" first."
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:78
+#, sh-printf-format
+msgid ""
+"Examples:\n"
+"  sudo %s           read the notice, type yes, install\n"
+"  sudo %s --yes     the same without the question\n"
+"  %s -y -o ~/fw     write to ~/fw/facetimehd instead of %s"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:82
+#, sh-printf-format
+msgid ""
+"Options:\n"
+"  -o, --output DIR   directory that receives facetimehd/ (default %s,\n"
+"                     which needs root)\n"
+"      --keep DIR     also keep AppleCameraInterface and AppleCameraAssistant "
+"in DIR\n"
+"  -y, --yes          accept the notice without asking\n"
+"      --no-input     never ask; fails with exit status 2 unless --yes is "
+"given\n"
+"  -q, --quiet        print errors only\n"
+"      --timeout SEC  give up when a download stalls for SEC seconds (default "
+"30)\n"
+"  -h, --help         this help\n"
+"  -V, --version      version"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:92
+msgid ""
+"OUTDIR and KEEPDIR as positional arguments mean the same as --output and --"
+"keep."
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:93
+msgid ""
+"Files:\n"
+"  OUTDIR/facetimehd/firmware.bin    firmware 5.60.0\n"
+"  OUTDIR/facetimehd/1675_01XX.dat   sensor set file 1675"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:96
+msgid ""
+"Exit status:\n"
+"  0    files written\n"
+"  1    error, or the notice was not accepted\n"
+"  2    usage error, or a question without a terminal (use --yes)\n"
+"  130  interrupted by SIGINT (143 by SIGTERM)"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:125
+#, sh-printf-format
+msgid "Example: sudo %s"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:141
+#, sh-printf-format
+msgid "option '%s' needs a value"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:160
+#, sh-printf-format
+msgid "too many arguments: %s"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:162
+#, sh-printf-format
+msgid "the output directory is given twice: '%s' and '%s'"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:162
+msgid "Use either --output DIR or OUTDIR."
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:165
+#, sh-printf-format
+msgid "the keep directory is given twice: '%s' and '%s'"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:165
+msgid "Use either --keep DIR or KEEPDIR."
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:168
+#, sh-printf-format
+msgid "--timeout %s is out of range 1 to 3600 seconds"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:180
+#, sh-printf-format
+msgid "a required tool is missing: %s"
+msgid_plural "required tools are missing: %s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:181
+#, sh-printf-format
+msgid "Install it: sudo pacman -S %s"
+msgid_plural "Install them: sudo pacman -S %s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:189
+#: tools/macbook91-facetimehd-fetch-firmware:192
+#, sh-printf-format
+msgid "cannot write to %s: permission denied"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:190
+#, sh-printf-format
+msgid "Run it as root: sudo %s"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:191
+#, sh-printf-format
+msgid "Or choose a directory you can write to: %s -o DIR"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:193
+#, sh-printf-format
+msgid "Choose a directory you can write to: %s --keep DIR"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:197
+msgid "--no-input is set"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:197
+msgid "there is no terminal"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:198
+#, sh-printf-format
+msgid "confirmation needed, but %s"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:199
+msgid "--yes confirms that you download Apple's firmware from Apple's servers"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:200
+msgid "under Apple's license terms and use it at your own responsibility."
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:201
+msgid ""
+"Nothing was downloaded. Run it again with --yes, or from a terminal to read "
+"the notice first."
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:205
+msgid "this downloads Apple software and extracts Apple's firmware"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:206
+msgid ""
+"  The FaceTime HD camera needs Apple's firmware. This command downloads "
+"about\n"
+"  18 MB of Apple's macOS 10.12.6 combo update from Apple's servers\n"
+"  (updates.cdn-apple.com) and extracts the camera firmware from it."
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:209
+msgid ""
+"  The firmware is Apple's proprietary software under Apple's license terms.\n"
+"  This project does not distribute it and has not verified whether Apple's\n"
+"  terms allow this use. You download and use it on your own account and at\n"
+"  your own responsibility."
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:217
+msgid "Type yes to continue: "
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:218
+msgid "cancelled, nothing downloaded"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:237
+#, sh-printf-format
+msgid "Downloading part %s of 3 from updates.cdn-apple.com (Ctrl+C cancels)"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:238
+#, sh-printf-format
+msgid "Downloading part %s of 3 from updates.cdn-apple.com"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:245
+msgid "download from updates.cdn-apple.com failed"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:246
+msgid "the downloaded data could not be decompressed (xz)"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:247
+#, sh-printf-format
+msgid ""
+"Check the network connection and run the command again. --timeout SEC "
+"changes the %s s limit for a stalled download."
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:252
+#, sh-printf-format
+msgid "%s does not match its pinned SHA256"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:253
+#, sh-printf-format
+msgid ""
+"The download is incomplete, or Apple changed the file. Nothing was written "
+"to %s."
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:254
+#, sh-printf-format
+msgid "Run the command again. If it repeats, report it: %s"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:257
+msgid ""
+"Getting the camera firmware from Apple's macOS 10.12.6 combo update (about "
+"18 MB)"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:261
+msgid "Checking the downloaded files against their pinned SHA256"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:277
+#, sh-printf-format
+msgid "Writing the files to %s"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:278
+#, sh-printf-format
+msgid "cannot create %s"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:282
+#, sh-printf-format
+msgid "cannot write %s"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:292
+#, sh-printf-format
+msgid "Kept AppleCameraInterface and AppleCameraAssistant in %s"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:294
+#, sh-printf-format
+msgid "firmware 5.60.0 and 1675_01XX.dat verified and written to %s"
+msgstr ""
+
+#: tools/macbook91-facetimehd-fetch-firmware:295
+msgid "Next: macbook91-facetimehd-verify"
+msgstr ""
+
+#: tools/macbook91-facetimehd-kernel-series:74
+#, sh-printf-format
+msgid "Example: %s --list"
+msgstr ""
+
+#: tools/macbook91-facetimehd-kernel-series:78
+#, sh-printf-format
+msgid "Usage: %s (--list|--hook) [--series-file FILE] [--modules-root DIR]"
+msgstr ""
+
+#: tools/macbook91-facetimehd-kernel-series:79
+msgid ""
+"Reports on which Linux kernel series the macbook91-facetimehd camera driver\n"
+"has been tested. The pacman hook calls it after kernel and driver "
+"transactions.\n"
+"It builds and blocks nothing."
+msgstr ""
+
+#: tools/macbook91-facetimehd-kernel-series:82
+#, sh-printf-format
+msgid ""
+"Examples:\n"
+"  %s --list    the tested series, for example \"6.18 7.2\"\n"
+"  %s --hook    a note for each installed kernel of an untested series"
+msgstr ""
+
+#: tools/macbook91-facetimehd-kernel-series:85
+msgid ""
+"Options:\n"
+"      --list               print the tested series, space-separated, on "
+"stdout\n"
+"      --hook               print a note on stderr for each installed kernel "
+"of an\n"
+"                           untested series; exit 0 with or without notes\n"
+"      --series-file FILE   the list to read (default: TESTED-SERIES in the\n"
+"                           installed DKMS source tree)\n"
+"      --modules-root DIR   where --hook looks for kernels (default /usr/lib/"
+"modules)\n"
+"  -h, --help               this help\n"
+"  -V, --version            version"
+msgstr ""
+
+#: tools/macbook91-facetimehd-kernel-series:94
+msgid ""
+"Files:\n"
+"  /usr/src/macbook91-facetimehd-VERSION/TESTED-SERIES   the list of tested "
+"series"
+msgstr ""
+
+#: tools/macbook91-facetimehd-kernel-series:96
+msgid ""
+"Exit status:\n"
+"  0  success, with or without notes\n"
+"  1  the list is missing, unreadable or malformed\n"
+"  2  usage error"
+msgstr ""
+
+#: tools/macbook91-facetimehd-kernel-series:115
+msgid "--series-file needs a file"
+msgstr ""
+
+#: tools/macbook91-facetimehd-kernel-series:118
+msgid "--modules-root needs a directory"
+msgstr ""
+
+#: tools/macbook91-facetimehd-kernel-series:120
+#, sh-printf-format
+msgid "unknown argument '%s'"
+msgstr ""
+
+#: tools/macbook91-facetimehd-kernel-series:123
+msgid "no mode given; use --list or --hook"
+msgstr ""
+
+#: tools/macbook91-facetimehd-kernel-series:125
+#, sh-printf-format
+msgid "cannot read the list of tested kernel series, %s"
+msgstr ""
+
+#: tools/macbook91-facetimehd-kernel-series:129
+#, sh-printf-format
+msgid "malformed series '%s' in %s"
+msgstr ""
+
+#: tools/macbook91-facetimehd-kernel-series:132
+#, sh-printf-format
+msgid "%s lists no series"
+msgstr ""
+
+#: tools/macbook91-facetimehd-kernel-series:154
+#, sh-printf-format
+msgid "Linux %s (kernel %s)"
+msgstr ""
+
+#: tools/macbook91-facetimehd-kernel-series:156
+#, sh-printf-format
+msgid "kernel %s"
+msgstr ""
+
+#: tools/macbook91-facetimehd-kernel-series:159
+#, sh-printf-format
+msgid "the camera driver is not tested on %s; tested series: %s"
+msgstr ""
+
+#: tools/macbook91-facetimehd-kernel-series:160
+msgid "If the camera misbehaves on that kernel, boot the LTS kernel."
+msgstr ""
+
+#: packaging/arch/macbook91-facetimehd-dkms.install:42
+msgid ""
+"macbook91-facetimehd: warning: no kernel headers found\n"
+"  DKMS has nothing to build against. Install the headers that match your\n"
+"  kernel, for example:\n"
+"    sudo pacman -S linux-cachyos-headers      # CachyOS default kernel\n"
+"    sudo pacman -S linux-cachyos-lts-headers  # CachyOS LTS\n"
+"    sudo pacman -S linux-headers              # Arch default kernel\n"
+"    sudo pacman -S linux-lts-headers          # Arch LTS"
+msgstr ""
+
+#: packaging/arch/macbook91-facetimehd-dkms.install:54
+msgid ""
+"macbook91-facetimehd: warning: the compiler for an installed kernel is "
+"missing\n"
+"  An installed kernel is built with clang (CONFIG_CC_IS_CLANG=y), which the\n"
+"  CachyOS kernels are. Its modules cannot be compiled with GCC, so the "
+"build\n"
+"  needs:\n"
+"    sudo pacman -S clang lld llvm"
+msgstr ""
+
+#: packaging/arch/macbook91-facetimehd-dkms.install:63
+msgid ""
+"macbook91-facetimehd: warning: the compiler for an installed kernel is "
+"missing\n"
+"  An installed kernel is built with GCC (CONFIG_CC_IS_GCC=y). The build "
+"needs:\n"
+"    sudo pacman -S gcc"
+msgstr ""
+
+#: packaging/arch/macbook91-facetimehd-dkms.install:78
+msgid ""
+"macbook91-facetimehd: note: camera firmware found in /usr/lib/firmware/"
+"facetimehd/\n"
+"  macbook91-facetimehd-verify checks it against the pinned SHA256."
+msgstr ""
+
+#: packaging/arch/macbook91-facetimehd-dkms.install:85
+msgid ""
+"macbook91-facetimehd: warning: the camera does not work yet, Apple's "
+"firmware is missing\n"
+"  This package does not contain it and does not download it. Whether "
+"Apple's\n"
+"  license terms allow you to use it this way has not been verified. To get "
+"it,\n"
+"  on your own account and at your own responsibility, run:\n"
+"    sudo macbook91-facetimehd-fetch-firmware"
+msgstr ""
+
+#: packaging/arch/macbook91-facetimehd-dkms.install:93
+msgid ""
+"macbook91-facetimehd: warning: the camera does not work yet, Apple's "
+"firmware is missing\n"
+"  The camera needs Apple's firmware, which this package does not contain\n"
+"  and does not download. Apple's firmware is proprietary software under\n"
+"  Apple's license terms. This project does not distribute it and has not\n"
+"  verified whether those terms allow you to use it this way."
+msgstr ""
+
+#: packaging/arch/macbook91-facetimehd-dkms.install:99
+msgid ""
+"  If you decide to get it, on your own account and at your own\n"
+"  responsibility, run:\n"
+"    sudo macbook91-facetimehd-fetch-firmware"
+msgstr ""
+
+#: packaging/arch/macbook91-facetimehd-dkms.install:103
+msgid ""
+"  The command asks for confirmation, then downloads about 18 MB of Apple's\n"
+"  macOS 10.12.6 update from updates.cdn-apple.com, checks every part\n"
+"  against a pinned SHA256 and writes only the extracted firmware to\n"
+"  /usr/lib/firmware/facetimehd/. pacman does not track those files. To\n"
+"  remove them:\n"
+"    sudo rm -r /usr/lib/firmware/facetimehd"
+msgstr ""
+
+#: packaging/arch/macbook91-facetimehd-dkms.install:113
+msgid ""
+"macbook91-facetimehd: note: installed\n"
+"  The DKMS hook builds the module for every installed kernel with headers\n"
+"  when this transaction finishes. This must show \"installed\" for each:\n"
+"    dkms status macbook91-facetimehd"
+msgstr ""
+
+#: packaging/arch/macbook91-facetimehd-dkms.install:118
+msgid ""
+"  Then load the module or reboot:\n"
+"    sudo modprobe macbook91-facetimehd"
+msgstr ""
+
+#: packaging/arch/macbook91-facetimehd-dkms.install:121
+msgid ""
+"  Then check the result. It ends with one PASS or FAIL line:\n"
+"    macbook91-facetimehd-verify"
+msgstr ""
+
+#: packaging/arch/macbook91-facetimehd-dkms.install:124
+msgid ""
+"macbook91-facetimehd: note: differences from upstream facetimehd\n"
+"  The module is called macbook91-facetimehd (macbook91_facetimehd in\n"
+"  lsmod). It survives suspend with the camera open, restarts a hung image\n"
+"  processor by power cycling it, and powers the camera off after\n"
+"  idle_poweroff_ms (default 5000 ms) without a stream, which saves about\n"
+"  0.4 W of CPU package power. The first frame after power-off takes about\n"
+"  1.1 s instead of 0.4 s. To keep the camera powered:\n"
+"    echo 'options macbook91_facetimehd idle_poweroff_ms=-1' | sudo tee /etc/"
+"modprobe.d/macbook91-facetimehd.conf"
+msgstr ""
+
+#: packaging/arch/macbook91-facetimehd-dkms.install:133
+msgid ""
+"  To roll back completely (the second command only if you fetched the\n"
+"  firmware):\n"
+"    sudo pacman -R macbook91-facetimehd-dkms\n"
+"    sudo rm -r /usr/lib/firmware/facetimehd"
+msgstr ""
+
+#: packaging/arch/macbook91-facetimehd-dkms.install:148
+#, sh-printf-format
+msgid "upgraded from %s to %s"
+msgstr ""
+
+#: packaging/arch/macbook91-facetimehd-dkms.install:149
+msgid ""
+"  The DKMS hook builds the new module for every installed kernel with "
+"headers\n"
+"  when this transaction finishes. The module that is loaded now keeps "
+"running\n"
+"  until the next boot or module reload. Then check the result:\n"
+"    macbook91-facetimehd-verify"
+msgstr ""

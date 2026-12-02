@@ -4,6 +4,16 @@ Versions have the form YYYYMMDD.NN (release date, NN counts releases that day). 
 is v<version>. Entries say what changes for users. Commit hashes before 20261021.01 belong to the
 maintainer's private history. Runtime tests per release: `docs/test-status.json`.
 
+## Unreleased
+
+No driver change. Not run on hardware.
+
+- Messages are translatable and shipped in English and German: the three tools and the pacman install
+  message read the language from `LANGUAGE`, `LC_ALL`, `LC_MESSAGES` or `LANG`; `LC_ALL=C` gives
+  English. `PASS`, `FAIL`, `WARN`, the `macbook91-facetimehd: note:` and `error:` prefixes, options
+  and exit codes are unchanged in every language. The package now needs `gettext` to build.
+- German documentation: `README.de.md` and `docs/de/`.
+
 ## 20261202.01 (2026-12-02)
 
 Driver change: patch 0018 is new (patches 0001-0018, same upstream commit c9b063a). Not run on

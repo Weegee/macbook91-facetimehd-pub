@@ -12,6 +12,9 @@
 #                        is exactly `make PREFIX=/usr DESTDIR="$pkgdir" install`,
 #                        run from that tarball
 #   make srcinfo         regenerate packaging/arch/.SRCINFO
+#   make locale          compile po/*.po into locale/ (checkout use and tests)
+#   make pot             regenerate po/macbook91-facetimehd.pot and merge it
+#                        into po/*.po after a change to a message
 #   make arch-pkg        release build: the tarball's SHA256 must be the one
 #                        pinned in packaging/arch/PKGBUILD
 #   make arch-pkg-dev    build of an unreleased tree: tracked files as they are
@@ -30,10 +33,28 @@ MAKEPKG_FLAGS ?=
 
 SRCDIR = $(DESTDIR)$(PREFIX)/src/$(NAME)-$(VERSION)
 
-.PHONY: check install dist srcinfo arch-pkg arch-pkg-dev _arch-build
+# Messages of the tools and of the install scriptlet; po/LL.po is one catalog per language.
+POT := po/$(NAME).pot
+POS := $(wildcard po/*.po)
+MSGSRC := tools/macbook91-facetimehd-verify tools/macbook91-facetimehd-fetch-firmware \
+	tools/macbook91-facetimehd-kernel-series packaging/arch/macbook91-facetimehd-dkms.install
+
+.PHONY: check install dist srcinfo locale pot arch-pkg arch-pkg-dev _arch-build
 
 check:
 	tests/run-tests.sh
+
+locale:
+	@for po in $(POS); do \
+		l=$$(basename $$po .po); \
+		mkdir -p locale/$$l/LC_MESSAGES && msgfmt --check -o locale/$$l/LC_MESSAGES/$(NAME).mo $$po || exit 1; \
+	done
+
+pot:
+	xgettext -L Shell --from-code=UTF-8 -kT:1 -kTL:1 -kngettext:1,2 --package-name=$(NAME) \
+		--package-version=$(VERSION) --msgid-bugs-address=https://github.com/Weegee/macbook91-facetimehd-pub/issues \
+		-o $(POT) $(MSGSRC)
+	for po in $(POS); do msgmerge -q --update --backup=none $$po $(POT); done
 
 install:
 	@test -r "$(MODULE)/SOURCES.sha256" || { printf '%s\n' "make install: error: $(MODULE) is not assembled" "  Assemble it first: make dist" >&2; exit 1; }
@@ -63,6 +84,14 @@ install:
 	install -Dm644 tools/macbook91-facetimehd-series.hook \
 		"$(DESTDIR)$(PREFIX)/share/libalpm/hooks/71-$(NAME)-series.hook"
 	install -Dm644 README.md "$(DESTDIR)$(PREFIX)/share/doc/$(NAME)/README.md"
+	install -Dm644 README.de.md "$(DESTDIR)$(PREFIX)/share/doc/$(NAME)/README.de.md"
+
+	# Message catalogs, one per language in po/.
+	for po in $(POS); do \
+		l=$$(basename $$po .po); \
+		install -d "$(DESTDIR)$(PREFIX)/share/locale/$$l/LC_MESSAGES" && \
+		msgfmt --check -o "$(DESTDIR)$(PREFIX)/share/locale/$$l/LC_MESSAGES/$(NAME).mo" $$po || exit 1; \
+	done
 
 	find "$(SRCDIR)" -type f -exec chmod 644 {} +
 	find "$(SRCDIR)" -type d -exec chmod 755 {} +

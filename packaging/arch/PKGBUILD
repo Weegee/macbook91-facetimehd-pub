@@ -19,9 +19,9 @@ url='https://github.com/Weegee/macbook91-facetimehd-pub'
 # GPL-3.0-or-later, the firmware fetch script GPL-2.0-only.
 license=('GPL-2.0-only' 'GPL-2.0-or-later' 'GPL-3.0-or-later')
 
-# make, for package(). The module itself is built by DKMS on the target
+# make and gettext (msgfmt), for package(). The module itself is built by DKMS on the target
 # machine.
-makedepends=('make')
+makedepends=('make' 'gettext')
 
 # One source: the reproducible tarball `make dist` writes to dist/. It holds
 # the assembled driver tree (upstream commit + patches, both pinned in

@@ -18,7 +18,8 @@ Contents, under NAME-VERSION/, laid out as in the repository so the Makefile's
   tools/macbook91-facetimehd-verify, tools/macbook91-facetimehd-fetch-firmware,
   tools/macbook91-facetimehd-kernel-series, tools/macbook91-facetimehd-series.hook,
   Makefile, VERSION, LICENSE,
-  LICENSES/GPL-2.0-only.txt, LICENSES/GPL-2.0-or-later.txt, README.md
+  LICENSES/GPL-2.0-only.txt, LICENSES/GPL-2.0-or-later.txt, README.md,
+  README.de.md, po/macbook91-facetimehd.pot, po/de.po
 
 Any other file in the module tree that is not a build artifact is refused: an
 unknown file must never reach /usr/src unseen. So is - unless --allow-dirty - a
@@ -66,6 +67,9 @@ EXTRA = (
     "LICENSES/GPL-2.0-only.txt",
     "LICENSES/GPL-2.0-or-later.txt",
     "README.md",
+    "README.de.md",
+    "po/macbook91-facetimehd.pot",
+    "po/de.po",
 )
 
 

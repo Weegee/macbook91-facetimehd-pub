@@ -16,6 +16,9 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT" || exit 1
 VERSION=$(cat VERSION)
 PROG=tests/run-tests.sh
+# The checks read English messages; the translation check sets its language itself.
+unset LANGUAGE LC_ALL
+export LC_MESSAGES=C
 
 usage_full() {
 	cat <<EOF
@@ -276,6 +279,51 @@ colour_ok() {
 	grep -q "${esc}\[31m✘ .*: error: " <<<"$out" || { echo "fetch-firmware: no marked error on a terminal"; return 1; }
 }
 check "terminal output: colour and symbols only on a terminal, plain in a pipe and with NO_COLOR" colour_ok
+
+# --- translations (gettext) -----------------------------------------------------
+# The tests above read English. The catalog must compile, translate every message of
+# the tools and the install scriptlet, and leave what scripts parse untouched.
+i18n_ok() {
+	command -v msgfmt >/dev/null && command -v xgettext >/dev/null || { echo "gettext tools missing"; return 1; }
+	local loc=$T/loc out l kp
+	for po in po/*.po; do
+		l=$(basename "$po" .po)
+		mkdir -p "$loc/$l/LC_MESSAGES" || return 1
+		msgfmt --check --statistics -o "$loc/$l/LC_MESSAGES/macbook91-facetimehd.mo" "$po" 2>"$T/i18n.stat" || { cat "$T/i18n.stat"; return 1; }
+		# "N translated messages." only: no fuzzy and no untranslated entry.
+		grep -qE 'fuzzy|unübersetzt|untranslated' "$T/i18n.stat" && { echo "$po: $(cat "$T/i18n.stat")"; return 1; }
+	done
+	# The template is current: extracting again gives the same message ids.
+	xgettext -L Shell --from-code=UTF-8 -kT:1 -kTL:1 -kngettext:1,2 -o "$T/new.pot" \
+		tools/macbook91-facetimehd-verify tools/macbook91-facetimehd-fetch-firmware \
+		tools/macbook91-facetimehd-kernel-series packaging/arch/macbook91-facetimehd-dkms.install || return 1
+	diff <(grep -E '^(msgid|msgid_plural|"|msgstr)' "$T/new.pot" | sed '1,/^$/d' | grep -v '^"\(Project\|Report\|POT\|PO-\|Last\|Language\|MIME\|Content\|Plural\)') \
+		<(grep -E '^(msgid|msgid_plural|"|msgstr)' po/macbook91-facetimehd.pot | sed '1,/^$/d' | grep -v '^"\(Project\|Report\|POT\|PO-\|Last\|Language\|MIME\|Content\|Plural\)') >/dev/null ||
+		{ echo "po/macbook91-facetimehd.pot is stale: run make pot"; return 1; }
+	# German: help, errors and the scriptlet speak German; PASS/FAIL and the prefixes stay.
+	local de="env -u LC_ALL LANGUAGE=de LC_MESSAGES=de_DE.UTF-8 TEXTDOMAINDIR=$loc"
+	command -v gettext >/dev/null || { echo "gettext missing: the German run cannot be checked"; return 1; }
+	out=$($de bash tools/macbook91-facetimehd-verify --bogus 2>&1)
+	# glibc needs the locale to exist for gettext to translate; LANGUAGE works only with a non-C locale.
+	locale -a 2>/dev/null | grep -qi '^de_DE.utf-\?8$' || { echo "SKIP-LOCALE"; return 0; }
+	grep -q "unbekannte Option '--bogus'" <<<"$out" && grep -q '^Aufruf: ' <<<"$out" || { echo "verify: no German usage error: $out"; return 1; }
+	out=$($de bash tools/macbook91-facetimehd-fetch-firmware --help 2>&1)
+	grep -q '^Aufruf: ' <<<"$out" && grep -q -- '--yes' <<<"$out" || { echo "fetch-firmware: no German help"; return 1; }
+	out=$($de bash tools/macbook91-facetimehd-kernel-series --hook --series-file "$T/ks/s" --modules-root "$T/ks/m" 2>&1)
+	grep -q '^macbook91-facetimehd: note: der Kameratreiber ist auf Linux 9.9' <<<"$out" || { echo "kernel-series: no German note: $out"; return 1; }
+	out=$($de bash -c 'source packaging/arch/macbook91-facetimehd-dkms.install; post_upgrade 2 1' 2>&1)
+	grep -q '^macbook91-facetimehd: note: aktualisiert von 1 auf 2' <<<"$out" || { echo "install scriptlet: no German upgrade note: $out"; return 1; }
+	# The plain report keeps the words scripts read.
+	out=$(PATH="$T/stub:$PATH" $de bash tools/macbook91-facetimehd-verify --no-capture 2>&1)
+	grep -qE '^(PASS|FAIL) \(' <<<"$out" && grep -qE '^  (PASS|FAIL|WARN)  ' <<<"$out" || { echo "verify: result words changed in German"; return 1; }
+	# A missing catalog falls back to English.
+	out=$(env -u LC_ALL LANGUAGE=de LC_MESSAGES=de_DE.UTF-8 TEXTDOMAINDIR="$T/none" bash tools/macbook91-facetimehd-verify --bogus 2>&1)
+	grep -q "unknown option '--bogus'" <<<"$out" || { echo "verify: no English fallback"; return 1; }
+	for kp in README.de.md docs/de/INSTALL.md docs/de/STATUS.md docs/de/LICENSING.md docs/de/CHANGELOG.md; do
+		[ -s "$kp" ] || { echo "missing German doc: $kp"; return 1; }
+	done
+}
+check "translations: catalogs compile and are complete, template current, German output, English fallback, German docs exist" i18n_ok
 
 # --- text interfaces (house HIG) ------------------------------------------------
 # -h/--help: full help on stdout, exit 0, nothing on stderr. -V/--version: one line.
@@ -576,6 +624,8 @@ if [ -d build/upstream/.git ] || git ls-remote -q "$(awk '$1 == "driver.repo" {p
 		[ -x "$T/root/usr/bin/macbook91-facetimehd-verify" ] &&
 		[ ! -e "$T/root/usr/lib/firmware" ] &&
 		[ -r "$T/root/usr/share/doc/macbook91-facetimehd/README.md" ] &&
+		[ -r "$T/root/usr/share/doc/macbook91-facetimehd/README.de.md" ] &&
+		[ -r "$T/root/usr/share/locale/de/LC_MESSAGES/macbook91-facetimehd.mo" ] &&
 		(cd "$s" && sha256sum --quiet -c SOURCES.sha256) || return 1
 		# The installed note reads the installed list; the hook calls the installed script.
 		local k=$T/root/usr/lib/macbook91-facetimehd/kernel-series

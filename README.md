@@ -1,5 +1,7 @@
 # macbook91-facetimehd
 
+Deutsch: [README.de.md](README.de.md)
+
 The FaceTime HD camera of the Apple MacBook9,1 (12-inch MacBook, 2016) on Linux: the
 [facetimehd](https://github.com/patjak/facetimehd) driver plus this project's patches, packaged
 for DKMS on Arch Linux and derivatives. Apple's firmware is not included; a script downloads it
@@ -81,7 +83,8 @@ and per test: [docs/STATUS.md](docs/STATUS.md).
 | Licenses by path | [docs/LICENSING.md](docs/LICENSING.md) |
 | Directory rules, build, tests | [STRUCTURE.md](STRUCTURE.md) |
 
-Bug reports: <https://github.com/Weegee/macbook91-facetimehd-pub/issues>. Name the kernel
+The tools and install messages speak English or German, from `LANGUAGE`, `LC_ALL`, `LC_MESSAGES` or
+`LANG`; `LC_ALL=C` forces English. Bug reports: <https://github.com/Weegee/macbook91-facetimehd-pub/issues>. Name the kernel
 (`uname -r`), the package version (`pacman -Q macbook91-facetimehd-dkms`) and attach the output
 of `macbook91-facetimehd-verify`.
 

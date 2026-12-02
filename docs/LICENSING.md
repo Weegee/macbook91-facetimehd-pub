@@ -8,6 +8,7 @@ carry none and follow this table.
 |---|---|
 | everything not named below: tools, tests, packaging, documentation, data | GPL-3.0-or-later |
 | `packaging/overlay/`: the module's `Kbuild`, `Makefile`, `dkms.conf` and `TESTED-SERIES` | GPL-2.0-or-later: GPLv2 section 3 counts the scripts that build and install the module as part of its source |
+| `po/`, `locale/`: message catalogs of the tools | GPL-3.0-or-later |
 | `tools/macbook91-facetimehd-fetch-firmware` | GPL-2.0-only: adapted from patjak/facetimehd-firmware (commit 60ee212, GPL-2.0) |
 | `patches/`: 0001-0004 by pschatzmann (upstream PR #355), 0005-0017 by this project | GPL-2.0-only, the license of the driver files they change |
 | `src/macbook91-facetimehd/` (assembled, not tracked): upstream's `fthd_*` files with the patches applied | GPL-2.0-only; its `Kbuild`, `Makefile`, `dkms.conf` and `TESTED-SERIES` are those from `packaging/overlay/` |

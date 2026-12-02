@@ -40,6 +40,24 @@ case $PKGVER in
 	@*@) PKGVER=$(cat "$(dirname "$0")/../VERSION" 2>/dev/null) || PKGVER=unknown ;;
 esac
 
+# Translation (gettext). The catalog is installed under /usr/share/locale;
+# from a checkout it is read from ../locale (make locale). Without a catalog
+# or without the gettext tool the English text stays; TEXTDOMAINDIR overrides the place. T FORMAT [ARG...] prints
+# the translated FORMAT with printf; TL adds a newline. Option names and the
+# typed word "yes" are never translated.
+TEXTDOMAIN=macbook91-facetimehd
+if [ -z "${TEXTDOMAINDIR:-}" ]; then
+	TEXTDOMAINDIR=/usr/share/locale
+	[ ! -d "$(dirname "$0")/../locale" ] || TEXTDOMAINDIR=$(readlink -f "$(dirname "$0")/../locale")
+fi
+export TEXTDOMAIN TEXTDOMAINDIR
+if ! command -v gettext >/dev/null 2>&1; then
+	gettext() { printf '%s' "$1"; }
+	ngettext() { if [ "$3" = 1 ]; then printf '%s' "$1"; else printf '%s' "$2"; fi; }
+fi
+T() { local f; f=$(gettext "$1"); shift; printf -- "$f" "$@"; }
+TL() { T "$@"; echo; }
+
 URL=https://updates.cdn-apple.com/2019/cert/041-90765-20191011-837e856d-b522-4865-b64c-641048ed77c4/macOSUpdCombo10.12.6.dmg
 H_DRV=e959244db1e0561f6d5590c8e5000a36816c592e2820bafe89af0bea75556aca
 H_ASST=af6a9de00472657e925f546753c818f9e33636030892b14ca96a1b4817ea58c7
@@ -53,22 +71,18 @@ DEFAULT_OUT=/usr/lib/firmware
 ISSUES=https://github.com/Weegee/macbook91-facetimehd-pub/issues
 
 usage_full() {
-	cat <<EOF
-Usage: $PROG [OPTIONS] [OUTDIR [KEEPDIR]]
-
-Downloads Apple's camera firmware 5.60.0 and the sensor set file 1675 for the
+	TL 'Usage: %s [OPTIONS] [OUTDIR [KEEPDIR]]' "$PROG"; echo
+	TL "Downloads Apple's camera firmware 5.60.0 and the sensor set file 1675 for the
 FaceTime HD camera from Apple's macOS 10.12.6 combo update (about 18 MB, HTTPS
 range requests), checks every file against a pinned SHA256 and writes them to
 OUTDIR/facetimehd. The firmware is Apple's software under Apple's license
-terms; the command asks for an explicit "yes" first.
-
-Examples:
-  sudo $PROG           read the notice, type yes, install
-  sudo $PROG --yes     the same without the question
-  $PROG -y -o ~/fw     write to ~/fw/facetimehd instead of $DEFAULT_OUT
-
-Options:
-  -o, --output DIR   directory that receives facetimehd/ (default $DEFAULT_OUT,
+terms; the command asks for an explicit \"yes\" first."; echo
+	TL 'Examples:
+  sudo %s           read the notice, type yes, install
+  sudo %s --yes     the same without the question
+  %s -y -o ~/fw     write to ~/fw/facetimehd instead of %s' "$PROG" "$PROG" "$PROG" "$DEFAULT_OUT"; echo
+	TL 'Options:
+  -o, --output DIR   directory that receives facetimehd/ (default %s,
                      which needs root)
       --keep DIR     also keep AppleCameraInterface and AppleCameraAssistant in DIR
   -y, --yes          accept the notice without asking
@@ -76,22 +90,17 @@ Options:
   -q, --quiet        print errors only
       --timeout SEC  give up when a download stalls for SEC seconds (default 30)
   -h, --help         this help
-  -V, --version      version
-
-OUTDIR and KEEPDIR as positional arguments mean the same as --output and --keep.
-
-Files:
+  -V, --version      version' "$DEFAULT_OUT"; echo
+	TL 'OUTDIR and KEEPDIR as positional arguments mean the same as --output and --keep.'; echo
+	TL 'Files:
   OUTDIR/facetimehd/firmware.bin    firmware 5.60.0
-  OUTDIR/facetimehd/1675_01XX.dat   sensor set file 1675
-
-Exit status:
+  OUTDIR/facetimehd/1675_01XX.dat   sensor set file 1675'; echo
+	TL 'Exit status:
   0    files written
   1    error, or the notice was not accepted
   2    usage error, or a question without a terminal (use --yes)
-  130  interrupted by SIGINT (143 by SIGTERM)
-
-Docs and bug reports: https://github.com/Weegee/macbook91-facetimehd-pub
-EOF
+  130  interrupted by SIGINT (143 by SIGTERM)'; echo
+	TL 'Docs and bug reports: %s' "https://github.com/Weegee/macbook91-facetimehd-pub"
 }
 
 # Message helpers: "prog: error: first line" plus indented follow-up lines.
@@ -115,9 +124,7 @@ err() { # FIRST [MORE...]
 die() { err "$@"; exit 1; }
 usage_error() { # FIRST [MORE...]; short help, exit 2
 	err "$@"
-	printf 'Usage: %s [OPTIONS] [OUTDIR [KEEPDIR]]\n' "$PROG" >&2
-	printf 'Example: sudo %s\n' "$PROG" >&2
-	printf 'Help: %s --help\n' "$PROG" >&2
+	{ TL 'Usage: %s [OPTIONS] [OUTDIR [KEEPDIR]]' "$PROG"; TL 'Example: sudo %s' "$PROG"; TL 'Help: %s --help' "$PROG"; } >&2
 	exit 2
 }
 QUIET=0
@@ -133,7 +140,7 @@ for a in "$@"; do
 done
 
 YES=0 NOINPUT=0 TIMEOUT=30 OUTOPT='' KEEPOPT='' POS=()
-need_value() { [ "$#" -ge 2 ] || usage_error "option '$1' needs a value"; }
+need_value() { [ "$#" -ge 2 ] || usage_error "$(T "option '%s' needs a value" "$1")"; }
 while [ $# -gt 0 ]; do
 	case $1 in
 		-y|--yes) YES=1; shift ;;
@@ -146,21 +153,21 @@ while [ $# -gt 0 ]; do
 		--timeout) need_value "$@"; TIMEOUT=$2; shift 2 ;;
 		--timeout=*) TIMEOUT=${1#*=}; shift ;;
 		--) shift; POS+=("$@"); break ;;
-		-?*) usage_error "unknown option '$1'" ;;
+		-?*) usage_error "$(T "unknown option '%s'" "$1")" ;;
 		*) POS+=("$1"); shift ;;
 	esac
 done
 
 # Check all input before anything is downloaded or changed (EIN-6).
-[ "${#POS[@]}" -le 2 ] || usage_error "too many arguments: ${POS[*]}"
+[ "${#POS[@]}" -le 2 ] || usage_error "$(T 'too many arguments: %s' "${POS[*]}")"
 if [ -n "$OUTOPT" ] && [ "${#POS[@]}" -ge 1 ]; then
-	usage_error "the output directory is given twice: '$OUTOPT' and '${POS[0]}'" "Use either --output DIR or OUTDIR."
+	usage_error "$(T "the output directory is given twice: '%s' and '%s'" "$OUTOPT" "${POS[0]}")" "$(T 'Use either --output DIR or OUTDIR.')"
 fi
 if [ -n "$KEEPOPT" ] && [ "${#POS[@]}" -ge 2 ]; then
-	usage_error "the keep directory is given twice: '$KEEPOPT' and '${POS[1]}'" "Use either --keep DIR or KEEPDIR."
+	usage_error "$(T "the keep directory is given twice: '%s' and '%s'" "$KEEPOPT" "${POS[1]}")" "$(T 'Use either --keep DIR or KEEPDIR.')"
 fi
 [[ $TIMEOUT =~ ^[0-9]+$ ]] && [ "$TIMEOUT" -ge 1 ] && [ "$TIMEOUT" -le 3600 ] ||
-	usage_error "--timeout $TIMEOUT is out of range 1 to 3600 seconds"
+	usage_error "$(T '--timeout %s is out of range 1 to 3600 seconds' "$TIMEOUT")"
 OUT=${OUTOPT:-${POS[0]:-$DEFAULT_OUT}}/facetimehd
 KEEP=${KEEPOPT:-${POS[1]:-}}
 
@@ -172,9 +179,8 @@ for c in curl xzcat gzip sha256sum dd; do
 done
 if [ "${#missing[@]}" -gt 0 ]; then
 	mapfile -t pkgs < <(printf '%s\n' "${pkgs[@]}" | sort -u)
-	what='required tools are'
-	[ "${#missing[@]}" != 1 ] || what='a required tool is'
-	die "$what missing: ${missing[*]}" "Install it: sudo pacman -S ${pkgs[*]}"
+	die "$(printf "$(ngettext 'a required tool is missing: %s' 'required tools are missing: %s' "${#missing[@]}")" "${missing[*]}")" \
+		"$(printf "$(ngettext 'Install it: sudo pacman -S %s' 'Install them: sudo pacman -S %s' "${#pkgs[@]}")" "${pkgs[*]}")"
 fi
 
 writable() { # PATH -> 0 when PATH or its nearest existing parent can be written
@@ -182,46 +188,43 @@ writable() { # PATH -> 0 when PATH or its nearest existing parent can be written
 	while [ ! -e "$d" ]; do d=$(dirname "$d"); done
 	[ -d "$d" ] && [ -w "$d" ] && [ -x "$d" ]
 }
-writable "$OUT" || die "cannot write to $OUT: permission denied" \
-	"Run it as root: sudo $PROG" \
-	"Or choose a directory you can write to: $PROG -o DIR"
-[ -z "$KEEP" ] || writable "$KEEP" || die "cannot write to $KEEP: permission denied" \
-	"Choose a directory you can write to: $PROG --keep DIR"
+writable "$OUT" || die "$(T 'cannot write to %s: permission denied' "$OUT")" \
+	"$(T 'Run it as root: sudo %s' "$PROG")" \
+	"$(T 'Or choose a directory you can write to: %s -o DIR' "$PROG")"
+[ -z "$KEEP" ] || writable "$KEEP" || die "$(T 'cannot write to %s: permission denied' "$KEEP")" \
+	"$(T 'Choose a directory you can write to: %s --keep DIR' "$PROG")"
 
 if [ "$YES" != 1 ]; then
 	if [ "$NOINPUT" = 1 ] || [ ! -t 0 ] || [ ! -t 2 ]; then
-		why='there is no terminal'
-		[ "$NOINPUT" != 1 ] || why='--no-input is set'
-		err "confirmation needed, but $why" \
-			"--yes confirms that you download Apple's firmware from Apple's servers" \
-			"under Apple's license terms and use it at your own responsibility." \
-			"Nothing was downloaded. Run it again with --yes, or from a terminal to read the notice first."
+		if [ "$NOINPUT" = 1 ]; then why=$(T '--no-input is set'); else why=$(T 'there is no terminal'); fi
+		err "$(T 'confirmation needed, but %s' "$why")" \
+			"$(T "--yes confirms that you download Apple's firmware from Apple's servers")" \
+			"$(T "under Apple's license terms and use it at your own responsibility.")" \
+			"$(T 'Nothing was downloaded. Run it again with --yes, or from a terminal to read the notice first.')"
 		exit 2
 	fi
-	cat >&2 <<EOF
-$yellow$s_warn$PROG: note: this downloads Apple software and extracts Apple's firmware$reset
-  The FaceTime HD camera needs Apple's firmware. This command downloads about
+	{
+		printf '%s%s%s: note: %s%s\n' "$yellow" "$s_warn" "$PROG" "$(T 'this downloads Apple software and extracts Apple'"'"'s firmware')" "$reset"
+		TL "  The FaceTime HD camera needs Apple's firmware. This command downloads about
   18 MB of Apple's macOS 10.12.6 combo update from Apple's servers
-  (updates.cdn-apple.com) and extracts the camera firmware from it.
-
-  The firmware is Apple's proprietary software under Apple's license terms.
+  (updates.cdn-apple.com) and extracts the camera firmware from it."; echo
+		TL "  The firmware is Apple's proprietary software under Apple's license terms.
   This project does not distribute it and has not verified whether Apple's
   terms allow this use. You download and use it on your own account and at
-  your own responsibility.
-
-EOF
+  your own responsibility."; echo
+	} >&2
 	# Abweichung von EIN-3: the answer is the typed word "yes", not [y/N]; the
 	# consent is legal in kind (Apple's license terms), so a single key is too
 	# light. Anything else, including Enter and Ctrl+D, declines.
-	read -r -p 'Type yes to continue: ' answer || { answer=''; echo >&2; }
-	[ "${answer,,}" = yes ] || { printf '%s: cancelled, nothing downloaded\n' "$PROG" >&2; exit 1; }
+	read -r -p "$(T 'Type yes to continue: ')" answer || { answer=''; echo >&2; }
+	[ "${answer,,}" = yes ] || { printf '%s: %s\n' "$PROG" "$(T 'cancelled, nothing downloaded')" >&2; exit 1; }
 fi
 
 T=''
 cleanup() { [ -z "$T" ] || rm -rf -- "$T"; T=''; }
 on_signal() { # INT or TERM
 	trap - "$1"
-	printf '\n%s: cancelled\n' "$PROG" >&2
+	printf '\n%s: %s\n' "$PROG" "$(T 'cancelled')" >&2
 	# shellcheck disable=SC2046
 	kill $(jobs -p) 2>/dev/null || true
 	cleanup
@@ -233,30 +236,31 @@ trap 'on_signal TERM' TERM
 T=$(mktemp -d)
 
 get() { # RANGE NAME PART
-	say "Downloading part $3 of 3 from updates.cdn-apple.com$( [ "$3" != 1 ] || echo ' (Ctrl+C cancels)')"
+	if [ "$3" = 1 ]; then say "$(T 'Downloading part %s of 3 from updates.cdn-apple.com (Ctrl+C cancels)' "$3")"
+	else say "$(T 'Downloading part %s of 3 from updates.cdn-apple.com' "$3")"; fi
 	# In the background so that a signal ends it at once; wait returns its status.
 	curl -fsS --proto '=https' --tlsv1.2 --connect-timeout "$TIMEOUT" --speed-time "$TIMEOUT" --speed-limit 1 \
 		-r "$1" "$URL" 2>"$T/curl.err" | xzcat -q 2>/dev/null > "$T/$2" &
 	wait "$!" || {
 		local why
 		why=$(tail -n 1 "$T/curl.err" 2>/dev/null || true)
-		die "download from updates.cdn-apple.com failed" \
-			"${why:-the downloaded data could not be decompressed (xz)}" \
-			"Check the network connection and run the command again. --timeout SEC changes the ${TIMEOUT} s limit for a stalled download."
+		die "$(T 'download from updates.cdn-apple.com failed')" \
+			"${why:-$(T 'the downloaded data could not be decompressed (xz)')}" \
+			"$(T 'Check the network connection and run the command again. --timeout SEC changes the %s s limit for a stalled download.' "$TIMEOUT")"
 	}
 }
 check() { # FILE SHA256 LABEL
 	[ "$(sha256sum "$1" | cut -d' ' -f1)" = "$2" ] ||
-		die "$3 does not match its pinned SHA256" \
-			"The download is incomplete, or Apple changed the file. Nothing was written to $OUT." \
-			"Run the command again. If it repeats, report it: $ISSUES"
+		die "$(T '%s does not match its pinned SHA256' "$3")" \
+			"$(T 'The download is incomplete, or Apple changed the file. Nothing was written to %s.' "$OUT")" \
+			"$(T 'Run the command again. If it repeats, report it: %s' "$ISSUES")"
 }
 
-say "Getting the camera firmware from Apple's macOS 10.12.6 combo update (about 18 MB)"
+say "$(T "Getting the camera firmware from Apple's macOS 10.12.6 combo update (about 18 MB)")"
 get 699186570-703316225 c1 1
 get 703316242-707986973 c2 2
 get 430282546-439105037 ca 3
-say "Checking the downloaded files against their pinned SHA256"
+say "$(T 'Checking the downloaded files against their pinned SHA256')"
 { tail -c 249719 "$T/c1"; head -c 507353 "$T/c2"; } > "$T/AppleCameraInterface"
 head -c $((7477241 + 515632)) "$T/ca" | tail -c 515632 > "$T/AppleCameraAssistant"
 check "$T/AppleCameraInterface" $H_DRV AppleCameraInterface
@@ -272,12 +276,12 @@ while read -r name off size sum; do
 	names+=("$name")
 done <<< "$SETFILES"
 
-say "Writing the files to $OUT"
-install -d -m755 "$OUT" || die "cannot create $OUT"
+say "$(T 'Writing the files to %s' "$OUT")"
+install -d -m755 "$OUT" || die "$(T 'cannot create %s' "$OUT")"
 # The driver reads these files whenever it powers the camera on: write each under a
 # temporary name in the same directory and rename it into place.
 put() { # SRC DEST
-	install -m644 "$1" "$2.new" && mv -f "$2.new" "$2" || { rm -f "$2.new"; die "cannot write $2"; }
+	install -m644 "$1" "$2.new" && mv -f "$2.new" "$2" || { rm -f "$2.new"; die "$(T 'cannot write %s' "$2")"; }
 }
 put "$T/firmware.bin" "$OUT/firmware.bin"
 for name in "${names[@]}"; do
@@ -287,7 +291,7 @@ done
 if [ -n "$KEEP" ]; then
 	install -d -m700 "$KEEP"
 	install -m600 "$T/AppleCameraInterface" "$T/AppleCameraAssistant" "$KEEP/"
-	say "Kept AppleCameraInterface and AppleCameraAssistant in $KEEP"
+	say "$(T 'Kept AppleCameraInterface and AppleCameraAssistant in %s' "$KEEP")"
 fi
-say "$green${s_pass}firmware 5.60.0 and 1675_01XX.dat verified and written to $OUT$reset"
-[ "$OUT" != "$DEFAULT_OUT/facetimehd" ] || say "Next: macbook91-facetimehd-verify"
+say "$green$s_pass$(T 'firmware 5.60.0 and 1675_01XX.dat verified and written to %s' "$OUT")$reset"
+[ "$OUT" != "$DEFAULT_OUT/facetimehd" ] || say "$(T 'Next: macbook91-facetimehd-verify')"

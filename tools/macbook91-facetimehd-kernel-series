@@ -35,6 +35,24 @@ PKGVER=@PKGVER@
 case $PKGVER in
 	@*@) PKGVER=$(cat "$(dirname "$0")/../VERSION" 2>/dev/null) || PKGVER=unknown ;;
 esac
+
+# Translation (gettext). The catalog is installed under /usr/share/locale;
+# from a checkout it is read from ../locale (make locale). Without a catalog
+# or without the gettext tool the English text stays; TEXTDOMAINDIR overrides the place. T FORMAT [ARG...] prints
+# the translated FORMAT with printf; TL adds a newline. The prefix
+# "macbook91-facetimehd:", "error:" and "note:" stay English: pacman prints
+# them and tests read them.
+TEXTDOMAIN=macbook91-facetimehd
+if [ -z "${TEXTDOMAINDIR:-}" ]; then
+	TEXTDOMAINDIR=/usr/share/locale
+	[ ! -d "$(dirname "$0")/../locale" ] || TEXTDOMAINDIR=$(readlink -f "$(dirname "$0")/../locale")
+fi
+export TEXTDOMAIN TEXTDOMAINDIR
+if ! command -v gettext >/dev/null 2>&1; then
+	gettext() { printf '%s' "$1"; }
+fi
+T() { local f; f=$(gettext "$1"); shift; printf -- "$f" "$@"; }
+TL() { T "$@"; echo; }
 SERIES_FILE=/usr/src/macbook91-facetimehd-$PKGVER/TESTED-SERIES
 MODULES_ROOT=/usr/lib/modules
 MODE=''
@@ -54,24 +72,19 @@ fi
 fail() { printf '%smacbook91-facetimehd: %serror: %s%s\n' "$red" "$s_fail" "$*" "$reset" >&2; exit 1; }
 usage() { # MESSAGE
 	printf '%smacbook91-facetimehd: %serror: %s%s\n' "$red" "$s_fail" "$*" "$reset" >&2
-	printf 'Usage: %s (--list|--hook) [--series-file FILE] [--modules-root DIR]\n' "$CMD" >&2
-	printf 'Example: %s --list\n' "$CMD" >&2
-	printf 'Help: %s --help\n' "$CMD" >&2
+	{ TL 'Usage: %s (--list|--hook) [--series-file FILE] [--modules-root DIR]' "$CMD"
+	  TL 'Example: %s --list' "$CMD"; TL 'Help: %s --help' "$CMD"; } >&2
 	exit 2
 }
 usage_full() {
-	cat <<EOF
-Usage: $CMD (--list|--hook) [--series-file FILE] [--modules-root DIR]
-
-Reports on which Linux kernel series the macbook91-facetimehd camera driver
+	TL 'Usage: %s (--list|--hook) [--series-file FILE] [--modules-root DIR]' "$CMD"; echo
+	TL 'Reports on which Linux kernel series the macbook91-facetimehd camera driver
 has been tested. The pacman hook calls it after kernel and driver transactions.
-It builds and blocks nothing.
-
-Examples:
-  $CMD --list    the tested series, for example "6.18 7.2"
-  $CMD --hook    a note for each installed kernel of an untested series
-
-Options:
+It builds and blocks nothing.'; echo
+	TL 'Examples:
+  %s --list    the tested series, for example "6.18 7.2"
+  %s --hook    a note for each installed kernel of an untested series' "$CMD" "$CMD"; echo
+	TL 'Options:
       --list               print the tested series, space-separated, on stdout
       --hook               print a note on stderr for each installed kernel of an
                            untested series; exit 0 with or without notes
@@ -79,18 +92,14 @@ Options:
                            installed DKMS source tree)
       --modules-root DIR   where --hook looks for kernels (default /usr/lib/modules)
   -h, --help               this help
-  -V, --version            version
-
-Files:
-  /usr/src/macbook91-facetimehd-VERSION/TESTED-SERIES   the list of tested series
-
-Exit status:
+  -V, --version            version'; echo
+	TL 'Files:
+  /usr/src/macbook91-facetimehd-VERSION/TESTED-SERIES   the list of tested series'; echo
+	TL 'Exit status:
   0  success, with or without notes
   1  the list is missing, unreadable or malformed
-  2  usage error
-
-Docs and bug reports: https://github.com/Weegee/macbook91-facetimehd-pub
-EOF
+  2  usage error'; echo
+	TL 'Docs and bug reports: %s' "https://github.com/Weegee/macbook91-facetimehd-pub"
 }
 
 # -h and -V win over every other argument (HIL-1).
@@ -105,24 +114,24 @@ while [ $# -gt 0 ]; do
 	case "$1" in
 		--list|--hook) MODE=${1#--}; shift ;;
 		--series-file)
-			[ $# -ge 2 ] || usage "--series-file needs a file"
+			[ $# -ge 2 ] || usage "$(T '--series-file needs a file')"
 			SERIES_FILE=$2; shift 2 ;;
 		--modules-root)
-			[ $# -ge 2 ] || usage "--modules-root needs a directory"
+			[ $# -ge 2 ] || usage "$(T '--modules-root needs a directory')"
 			MODULES_ROOT=$2; shift 2 ;;
-		*) usage "unknown argument '$1'" ;;
+		*) usage "$(T "unknown argument '%s'" "$1")" ;;
 	esac
 done
-[ -n "$MODE" ] || usage "no mode given; use --list or --hook"
+[ -n "$MODE" ] || usage "$(T 'no mode given; use --list or --hook')"
 
-[ -r "$SERIES_FILE" ] || fail "cannot read the list of tested kernel series, $SERIES_FILE"
+[ -r "$SERIES_FILE" ] || fail "$(T 'cannot read the list of tested kernel series, %s' "$SERIES_FILE")"
 SERIES=()
 while read -r s; do
 	case "$s" in ''|'#'*) continue ;; esac
-	[[ $s =~ ^[0-9]+\.[0-9]+$ ]] || fail "malformed series '$s' in $SERIES_FILE"
+	[[ $s =~ ^[0-9]+\.[0-9]+$ ]] || fail "$(T "malformed series '%s' in %s" "$s" "$SERIES_FILE")"
 	SERIES+=("$s")
 done < "$SERIES_FILE"
-[ "${#SERIES[@]}" -gt 0 ] || fail "$SERIES_FILE lists no series"
+[ "${#SERIES[@]}" -gt 0 ] || fail "$(T '%s lists no series' "$SERIES_FILE")"
 
 tested() { # RELEASE -> exit 0 when it belongs to a tested series
 	local s
@@ -144,13 +153,13 @@ case "$MODE" in
 			rel=$(basename "$d")
 			tested "$rel" && continue
 			if [[ $rel =~ ^([0-9]+\.[0-9]+)\. ]]; then
-				what="Linux ${BASH_REMATCH[1]} (kernel $rel)"
+				what=$(T 'Linux %s (kernel %s)' "${BASH_REMATCH[1]}" "$rel")
 			else
-				what="kernel $rel"
+				what=$(T 'kernel %s' "$rel")
 			fi
-			printf '%smacbook91-facetimehd: %snote: the camera driver is not tested on %s; tested series: %s%s\n' \
-				"$yellow" "$s_warn" "$what" "$list" "$reset" >&2
-			printf '  If the camera misbehaves on that kernel, boot the LTS kernel.\n' >&2
+			printf '%smacbook91-facetimehd: %snote: %s%s\n' "$yellow" "$s_warn" \
+				"$(T 'the camera driver is not tested on %s; tested series: %s' "$what" "$list")" "$reset" >&2
+			printf '  %s\n' "$(T 'If the camera misbehaves on that kernel, boot the LTS kernel.')" >&2
 		done
 		;;
 esac
