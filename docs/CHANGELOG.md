@@ -4,7 +4,7 @@ Versions have the form YYYYMMDD.NN (release date, NN counts releases that day). 
 is v<version>. Entries say what changes for users. Commit hashes before 20261021.01 belong to the
 maintainer's private history. Runtime tests per release: `docs/test-status.json`.
 
-## Unreleased
+## 20261202.02 (2026-12-02)
 
 No driver change. Not run on hardware.
 
