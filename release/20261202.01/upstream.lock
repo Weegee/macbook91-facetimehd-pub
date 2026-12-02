@@ -14,10 +14,10 @@ patch.0001.sha256  21df0e3d42fefcc21287cc6fb6cd6342594191b9bc1a2545aeb9c2d1afcaa
 patch.0002.sha256  f1d14a5e00d6b288abd6537fcbfbb44fd8ac783e503d31a26ac160f646684355
 patch.0003.sha256  1acd3314c86b658f4b52f6312fd922f5b0f97eb2278039dae64db97b666395b3
 patch.0004.sha256  fc5e3beac58f18819df30a574684a77b2d6866bfd7581e53e09fffbce8f5789c
-# Own patches 0005-0017 (MacBook9,1 recovery, suspend, idle power-off, module name, version, remove and set-file fixes, non-deprecated workqueues, format lock, debug command and watchdog, discrete frame sizes), exported from build/dev;
+# Own patches 0005-0018 (MacBook9,1 recovery, suspend, idle power-off, module name, version, remove and set-file fixes, non-deprecated workqueues, format lock, debug command and watchdog, discrete frame sizes, probe without debugfs), exported from build/dev;
 # result tree of that repository: upstream c9b063a without dkms.conf, README.md and firmware/,
-# patches 0001-0017 applied with git am (not checked by fetch-upstream.sh):
-driver.ours.tree   fb93e2034a29209d2b84bae0f9d461b7f11cba3b
+# patches 0001-0018 applied with git am (not checked by fetch-upstream.sh):
+driver.ours.tree   790d3e7c43a5c30647f7b55053da73cea4b5d1c9
 patch.0005.sha256  04fbeb15bf2eff17bd80c69e8fe8261c7c132bbfbb0a41eebfee5ee6da2d4af3
 patch.0006.sha256  cb3cf85bc622dca605cde884d8d000a407a57ade7f8d4e6532ceea71f0b7eae1
 patch.0007.sha256  085625da18e50f89d1bff3e63ea1b076b6d70d385061c52821c6108c91d36f5b
@@ -31,6 +31,7 @@ patch.0014.sha256  d82c3e05fa752fbed6385bba18ef74d7d23a17ab2933761d3540a7e18789b
 patch.0015.sha256  97b77a8bfc9de0de0f82ab118c019456928d6d5f1614ad583eb6d7dcb1d8de6a
 patch.0016.sha256  8ecac932bf777a8f30d4318c44b0f45d00c3c0e976c33e15b1c469a8c9ffa608
 patch.0017.sha256  8be706550a0c221ae0b5a391237ef3129af6c2ac70492d12a538b55391a89606
+patch.0018.sha256  56b79805d1c5ab4c2e7881794b86aafee9580ddb414f2ce97e1a54862e383403
 # Provenance only, nothing reads these keys: tools/macbook91-facetimehd-fetch-firmware
 # is adapted from this upstream firmware repository (GPL-2.0-only).
 firmware.repo      https://github.com/patjak/facetimehd-firmware

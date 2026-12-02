@@ -1,0 +1,41 @@
+macbook91-facetimehd 20261202.01-1 - RELEASED (tag v20261202.01, 2026-12-02): patch 0018, verify remedies, safer packaging scripts; released without a hardware gate
+
+Change against 20261124.01: the module gains patch 0018 (probe continues
+without debugfs, for example debugfs=off on the kernel command line; a probe
+that fails after the camera started no longer leaves the recovery work running
+on freed memory). Upstream stays patjak/facetimehd c9b063a with patches
+0001-0018; patches/ and packaging/upstream.lock carry 0018.
+What else changed (details in docs/CHANGELOG.md):
+- macbook91-facetimehd-verify names the command that helps when the camera has
+  no driver because the module started before the firmware, and when DKMS has no
+  build for the running kernel.
+- macbook91-facetimehd-fetch-firmware replaces the files atomically.
+- The packaging scripts report their error paths (fetch-upstream.sh, mkdist.py,
+  promote-release.sh, make srcinfo, make-package.sh); three new tests.
+Depends on dkms.
+
+Verified (2026-12-02, running kernel 7.3.7-1-cachyos on the development
+machine, no hardware test): tests/run-tests.sh 64 passed, 0 failed, 4 blocked
+(the pin check, which make arch-pkg runs, and three hardware checks) with the
+module builds against the running kernel; make dist built twice, identical,
+sha256 494e8563bbf8dc931e9a506ca2d95bdc6b9cbad3e3f7857110d4acfc9cb2180a, the one
+pinned in the PKGBUILD; make arch-pkg builds the package from it; makepkg
+--printsrcinfo equals .SRCINFO; pre-release check of the package repository
+(--bauen): tarball and package without hits; release gate: private suite 28
+passed, 0 failed, 1 blocked (hooks not activated in this clone), scan guard no
+hit. The audit built patch 0018 for 6.18.66-1-cachyos-lts and 7.3.7-1-cachyos
+without warnings.
+
+Runtime: NOT RUN for 20261202.01 on any kernel; the hardware gate was not run
+and the release was made without it. Evidence from earlier releases carries
+over only for the module without patch 0018 (source ID 949038441c655353 up to
+20261124.01).
+
+Not verified: patch 0018 on the camera (probe with debugfs=off, the failure
+path); pacman -U of this package; the DKMS build of this package by dkms
+itself; macbook91-facetimehd-verify on the camera with the new remedy lines;
+verify with capture on 7.3; suspend and resume on 6.18 and 7.3; hang recovery
+with patches 0013-0016 on any kernel; the real firmware download.
+
+Local build of the driver package (not tracked, not covered by SHA256SUMS, not published as a release file).
+1c4287b55e33b56b7e6ea0e21b46048a95972ab5d726d5937a59d76f6fc1bac0  macbook91-facetimehd-dkms-20261202.01-1-x86_64.pkg.tar.zst
