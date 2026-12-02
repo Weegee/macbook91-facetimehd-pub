@@ -28,7 +28,7 @@ makedepends=('make' 'gettext')
 # packaging/upstream.lock) and no Apple data. The checksum is pinned at
 # release time; `make arch-pkg` refuses a tarball that does not match it.
 source=("$pkgbase-$pkgver.tar")
-sha256sums=('494e8563bbf8dc931e9a506ca2d95bdc6b9cbad3e3f7857110d4acfc9cb2180a')
+sha256sums=('d4696f2751f3049709eb9ea63626385d0f08d5587b5971541471b720e3000578')
 
 package_macbook91-facetimehd-dkms() {
     pkgdesc="FaceTime HD camera driver for Apple MacBook9,1 (A1534) with suspend and hang recovery (DKMS)"
