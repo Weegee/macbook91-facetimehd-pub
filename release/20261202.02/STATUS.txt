@@ -1,0 +1,22 @@
+macbook91-facetimehd 20261202.02-1 - RELEASED (tag v20261202.02, 2026-12-02): translatable messages, German documentation; no driver change; released without a hardware gate
+
+Change against 20261202.01: no driver change. The module source, the patches
+0001-0018 and the upstream commit c9b063a are identical. The three tools and
+the pacman install message are translatable (English source, German catalog);
+README.de.md and docs/de/ are new. The package needs gettext to build.
+
+Verified (2026-12-02, running kernel 7.3.7-1-cachyos on the development
+machine, no hardware test): tests/run-tests.sh 65 passed, 0 failed, 4 blocked
+(the pin check, which make arch-pkg runs, and three hardware checks); make dist
+sha256 d4696f2751f3049709eb9ea63626385d0f08d5587b5971541471b720e3000578, the one
+pinned in the PKGBUILD; make arch-pkg builds the package from it; release gate:
+private suite 28 passed, 0 failed, 1 blocked, scan guard no hit.
+
+Runtime: NOT RUN for 20261202.02 on any kernel, carried over from 20261202.01
+because the module source is identical; patch 0018 stays NOT_RUN on the camera.
+
+Not verified: everything listed as not verified for 20261202.01; the translated
+messages on the installed package.
+
+Local build of the driver package (not tracked, not covered by SHA256SUMS, not published as a release file).
+9f1cb2cca36526b96e12f5d88da62b793dc6793bc04be5a4828e0446dc962538  macbook91-facetimehd-dkms-20261202.02-1-x86_64.pkg.tar.zst

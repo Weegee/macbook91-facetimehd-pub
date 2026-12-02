@@ -9,7 +9,7 @@
 
 pkgbase=macbook91-facetimehd
 pkgname=(macbook91-facetimehd-dkms)
-pkgver=20261124.01
+pkgver=20261202.02
 pkgrel=1
 pkgdesc="FaceTime HD camera driver for Apple MacBook9,1 (A1534) with suspend and hang recovery"
 arch=('x86_64')
@@ -19,16 +19,16 @@ url='https://github.com/Weegee/macbook91-facetimehd-pub'
 # GPL-3.0-or-later, the firmware fetch script GPL-2.0-only.
 license=('GPL-2.0-only' 'GPL-2.0-or-later' 'GPL-3.0-or-later')
 
-# make, for package(). The module itself is built by DKMS on the target
+# make and gettext (msgfmt), for package(). The module itself is built by DKMS on the target
 # machine.
-makedepends=('make')
+makedepends=('make' 'gettext')
 
 # One source: the reproducible tarball `make dist` writes to dist/. It holds
 # the assembled driver tree (upstream commit + patches, both pinned in
 # packaging/upstream.lock) and no Apple data. The checksum is pinned at
 # release time; `make arch-pkg` refuses a tarball that does not match it.
 source=("$pkgbase-$pkgver.tar")
-sha256sums=('839955f9b36470615c3cab50a0a7c23cfa984cf1be7b7082d88c1fcd7cb63853')
+sha256sums=('d4696f2751f3049709eb9ea63626385d0f08d5587b5971541471b720e3000578')
 
 package_macbook91-facetimehd-dkms() {
     pkgdesc="FaceTime HD camera driver for Apple MacBook9,1 (A1534) with suspend and hang recovery (DKMS)"
