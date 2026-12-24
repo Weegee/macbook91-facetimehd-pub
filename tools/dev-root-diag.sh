@@ -82,7 +82,7 @@ dmidecode > "$O/dmidecode.txt" 2>&1 || failed+=(dmidecode.txt)
 lspci -vvv -nn -s 03:00.0 > "$O/lspci-cam-root.txt" 2>&1 || failed+=(lspci-cam-root.txt)
 lspci -vvv -nn -s 00:1d.1 > "$O/lspci-rp10-root.txt" 2>&1 || failed+=(lspci-rp10-root.txt)
 lspci -xxxx -s 03:00.0 > "$O/lspci-cam-cfg.txt" 2>&1 || failed+=(lspci-cam-cfg.txt)
-cp -r /sys/firmware/acpi/tables/. "$O/acpi/" 2>"$O/acpi-copy.err" || failed+=(acpi/)
+cp -R /sys/firmware/acpi/tables/. "$O/acpi/" 2>"$O/acpi-copy.err" || failed+=(acpi/)
 [ -s "$O/acpi-copy.err" ] || rm -f "$O/acpi-copy.err"
 chown -R "${SUDO_UID:-$(id -u)}:${SUDO_GID:-$(id -g)}" "$O"
 if [ "${#failed[@]}" -gt 0 ]; then

@@ -67,7 +67,7 @@ From the analysis of AppleCameraInterface/AppleCameraAssistant (macOS 10.12.6), 
 - `inject_hang` (write): halts the ISP CPU (test).
 - `debug` (write, upstream): debug command to the firmware; only while the firmware runs, otherwise `EIO` (since 0016; before, a kernel oops with a powered-off chip).
 - `channel_*` (read, upstream): ring buffers of the firmware channels; with a powered-off chip "firmware not running".
-- Without debugfs (for example `debugfs=off`) the probe logs "no debugfs directory" and continues without these files (since 0018). **VERIFIED** (code, build); not run on hardware.
+- Without debugfs (for example `debugfs=off`) the probe logs "no debugfs directory" and continues without these files (since 0018). **VERIFIED** (code, build; on the test machine on 2026-12-22 with 6.18.68-1-cachyos-lts and `debugfs=off`, `hw.patch_0018`).
 
 ## Limits and open points
 
@@ -75,5 +75,5 @@ From the analysis of AppleCameraInterface/AppleCameraAssistant (macOS 10.12.6), 
 - If the device is unbound via sysfs while an application holds it open, `remove` frees the driver state although the file is still open (inferred from the code, NOT tested). This comes from upstream and is not fixed.
 - Hibernation (freeze/thaw/restore) is implemented but NOT tested on the test machine for lack of swap.
 - DMABUF streaming NOT tested (v4l2-compliance needs an exporting device).
-- Kernel 6.18-LTS (6.18.55-2-cachyos-lts): booted on the test machine on 2026-10-20 with the installed 20261020.01; `macbook91-facetimehd-verify` PASS, 0 warnings (capture, idle power-off 5000 ms). **VERIFIED** (`hw.lts_kernel`). Suspend and resume on 6.18, with and without the camera open, NOT tested (`hw.lts_suspend`); the verify tool's deprecated-workqueue check cannot fire on 6.18; only 7.2 reports that warning.
+- Kernel 6.18-LTS (6.18.55-2-cachyos-lts): booted on the test machine on 2026-10-20 with the installed 20261020.01; `macbook91-facetimehd-verify` PASS, 0 warnings (capture, idle power-off 5000 ms). **VERIFIED** (`hw.lts_kernel`). Suspend and resume on 6.18 (6.18.68-1-cachyos-lts, 2026-12-22): S3 and s2idle with the camera open and closed, verify PASS. **VERIFIED** (`hw.lts_suspend`); the verify tool's deprecated-workqueue check cannot fire on 6.18; only 7.2 reports that warning.
 - A real (not injected) firmware hang has not been observed on the test machine so far; the tests halt the ISP CPU instead.
